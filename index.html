@@ -1,0 +1,2880 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E4B3A">
+<title>BahaGuide AI</title>
+<meta name="description" content="دليلك الذكي لاكتشاف الباحة">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231E4B3A%22/%3E%3Cpath d=%22M5 24 L12 13 L15.5 17.5 L21 9 L27 24 Z%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* BahaGuide AI — juniper, fog and stone of the Sarawat */
+
+:root {
+  --fog: #F2F4F0;
+  --fog-2: #E6EAE4;
+  --surface: #FFFFFF;
+  --ink: #15201B;
+  --ink-2: #3F4A44;
+  --stone: #6A7068;
+  --line: #D9DED7;
+  --juniper: #1E4B3A;
+  --juniper-2: #2C6A52;
+  --juniper-soft: #E3EEE7;
+  --on-juniper: #FFFFFF;
+  --kadi: #A87B22;
+  --kadi-soft: #F6EEDC;
+  --danger: #A23B2A;
+  --danger-soft: #F8E7E3;
+  --ridge-1: #C9D3CB;
+  --ridge-2: #DDE4DE;
+  --ridge-3: #E9EEEA;
+  --fog-fill: rgba(255, 255, 255, 0.75);
+  --shadow: 0 1px 2px rgba(21, 32, 27, 0.06), 0 6px 20px rgba(21, 32, 27, 0.06);
+  --radius: 14px;
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
+  --display: "Reem Kufi", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fog: #0E1512; --fog-2: #16201B; --surface: #16201B; --ink: #E8EEEA; --ink-2: #BAC6BF; --stone: #8E9A93; --line: #26332D;
+    --juniper: #86C8A6; --juniper-2: #A5D9BE; --juniper-soft: #1B2E25; --on-juniper: #0E1512;
+    --kadi: #D9AE57; --kadi-soft: #2A2416; --danger: #E88A77; --danger-soft: #2E1B17;
+    --ridge-1: #1F2D26; --ridge-2: #18241F; --ridge-3: #131D18; --fog-fill: rgba(200, 220, 210, 0.08);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fog: #0E1512; --fog-2: #16201B; --surface: #16201B; --ink: #E8EEEA; --ink-2: #BAC6BF; --stone: #8E9A93; --line: #26332D;
+  --juniper: #86C8A6; --juniper-2: #A5D9BE; --juniper-soft: #1B2E25; --on-juniper: #0E1512;
+  --kadi: #D9AE57; --kadi-soft: #2A2416; --danger: #E88A77; --danger-soft: #2E1B17;
+  --ridge-1: #1F2D26; --ridge-2: #18241F; --ridge-3: #131D18; --fog-fill: rgba(200, 220, 210, 0.08);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--fog);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+button, textarea { font: inherit; color: inherit; }
+a { color: var(--juniper); }
+:focus-visible { outline: 2px solid var(--juniper); outline-offset: 2px; border-radius: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.app { min-height: 100%; display: flex; flex-direction: column; padding-inline: 16px; }
+
+/* ── Top bar ── */
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  max-width: 820px; width: 100%; margin-inline: auto; padding-block: 12px;
+  background: var(--fog);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand-mark { width: 28px; height: 28px; color: var(--juniper); }
+.brand-name { font-family: var(--display); font-size: 1.15rem; font-weight: 700; letter-spacing: 0.01em; direction: ltr; }
+.brand-name b { color: var(--juniper); font-weight: 700; }
+.ghost-btn {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+  padding: 6px 14px; font-size: 0.9rem; cursor: pointer; transition: border-color .15s, background .15s;
+}
+.ghost-btn:hover { border-color: var(--juniper); }
+
+/* ── Context bar ── */
+.context-bar {
+  max-width: 820px; width: 100%; margin-inline: auto; margin-bottom: 4px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.85rem; color: var(--stone);
+}
+.context-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px;
+  background: var(--juniper-soft); color: var(--juniper); font-weight: 500; font-variant-numeric: tabular-nums;
+  animation: pop .25s ease-out;
+}
+
+/* ── Main column ── */
+.main { flex: 1; max-width: 820px; width: 100%; margin-inline: auto; }
+
+.hero { position: relative; text-align: center; padding-block: 40px 20px; isolation: isolate; }
+.ridges {
+  position: absolute; inset: auto 0 0 0; width: 100%; height: 190px; z-index: -1;
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 18%, #000 82%, transparent), linear-gradient(to bottom, #000 70%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to left, transparent, #000 18%, #000 82%, transparent), linear-gradient(to bottom, #000 70%, transparent); mask-composite: intersect;
+}
+.ridge.r3 { fill: var(--ridge-3); } .ridge.r2 { fill: var(--ridge-2); } .ridge.r1 { fill: var(--ridge-1); }
+.terraces path { stroke: var(--fog); stroke-width: 2; opacity: .7; fill: none; }
+.fog { fill: var(--fog-fill); filter: blur(6px); }
+.fog.f1 { animation: drift 26s ease-in-out infinite alternate; }
+.fog.f2 { animation: drift 32s ease-in-out infinite alternate-reverse; }
+.eyebrow { margin: 0; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--stone); }
+.hero h1 {
+  margin: 6px 0 0; font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 7vw, 3.6rem);
+  line-height: 1.15; direction: ltr; text-wrap: balance;
+}
+.hero h1 span { color: var(--juniper); }
+.tagline { margin: 6px 0 0; font-size: clamp(1.1rem, 3vw, 1.35rem); font-weight: 600; color: var(--ink-2); }
+.hero-note { margin: 10px auto 0; max-width: 46ch; color: var(--stone); font-size: 0.95rem; }
+.has-chat .hero { display: none; }
+
+/* ── Messages ── */
+.messages { list-style: none; margin: 0; padding: 0 0 12px; display: flex; flex-direction: column; gap: 18px; }
+.msg { display: flex; flex-direction: column; gap: 10px; animation: rise .28s ease-out; }
+.msg.user { align-items: flex-start; }
+.bubble-user {
+  max-width: min(85%, 560px); padding: 10px 16px; border-radius: 18px 18px 18px 6px;
+  background: var(--juniper); color: var(--on-juniper); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.msg.bot { align-items: stretch; }
+.bot-head { display: flex; align-items: center; gap: 8px; color: var(--stone); font-size: 0.8rem; }
+.bot-avatar { width: 22px; height: 22px; border-radius: 50%; background: var(--juniper-soft); color: var(--juniper); display: grid; place-items: center; }
+.bot-avatar svg { width: 14px; height: 14px; }
+.bot-text { margin: 0; font-size: 1.02rem; max-width: 65ch; white-space: pre-wrap; }
+.bot-question {
+  margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--juniper-soft); color: var(--ink);
+  font-weight: 500; max-width: 65ch; border-inline-start: 3px solid var(--juniper);
+}
+.notices { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.notices li { font-size: 0.82rem; color: var(--stone); max-width: 70ch; }
+
+/* ── Place cards ── */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.card {
+  display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+  animation: rise .3s ease-out both;
+}
+.card:nth-child(2) { animation-delay: .04s; } .card:nth-child(3) { animation-delay: .08s; } .card:nth-child(4) { animation-delay: .12s; }
+.card:nth-child(5) { animation-delay: .16s; } .card:nth-child(6) { animation-delay: .2s; }
+.card-top { display: flex; flex-direction: column; gap: 2px; }
+.card h3 { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
+.card .en { font-size: 0.78rem; color: var(--stone); direction: ltr; text-align: right; }
+.badge { align-self: flex-start; font-size: 0.75rem; font-weight: 600; color: var(--juniper); background: var(--juniper-soft); border-radius: 999px; padding: 1px 10px; }
+.badge.live { color: var(--kadi); background: var(--kadi-soft); }
+.card p.desc { margin: 0; font-size: 0.92rem; color: var(--ink-2); }
+.features { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.features li { font-size: 0.75rem; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
+.meta { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; font-size: 0.88rem; color: var(--ink-2); }
+.meta .rating { color: var(--kadi); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tip { margin: 0; font-size: 0.82rem; color: var(--stone); }
+.card-actions { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+.maps-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 10px;
+  background: var(--juniper); color: var(--on-juniper); text-decoration: none; font-size: 0.88rem; font-weight: 600;
+  transition: transform .12s, background .15s;
+}
+.maps-btn:hover { background: var(--juniper-2); }
+.maps-btn:active { transform: scale(.97); }
+.maps-btn svg { width: 15px; height: 15px; }
+.source { font-size: 0.75rem; color: var(--stone); }
+.source a { color: var(--stone); }
+
+/* ── Itinerary ── */
+.plan { display: flex; flex-direction: column; gap: 14px; }
+.day { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); animation: rise .3s ease-out both; }
+.day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.day-head h3 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+.day-zone { font-size: 0.82rem; color: var(--stone); }
+.slots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.slot { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding-block: 10px; position: relative; }
+.slot + .slot { border-top: 1px dashed var(--line); }
+.slot-time { font-weight: 600; color: var(--juniper); font-size: 0.9rem; }
+.slot-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.slot-name { font-weight: 600; }
+.slot-type { font-size: 0.78rem; color: var(--stone); }
+.slot-note { font-size: 0.85rem; color: var(--ink-2); margin: 0; }
+.slot .maps-btn { align-self: flex-start; padding: 4px 12px; font-size: 0.82rem; }
+
+.budget { background: var(--kadi-soft); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.budget h3 { margin: 0; font-size: 1rem; }
+.budget-figures { display: flex; flex-wrap: wrap; gap: 8px 22px; font-variant-numeric: tabular-nums; }
+.budget-figures div { display: flex; flex-direction: column; }
+.budget-figures b { font-size: 1.3rem; color: var(--kadi); }
+.budget-figures span { font-size: 0.8rem; color: var(--ink-2); }
+.split { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; }
+.split li { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.split .bar { grid-column: 1 / -1; height: 5px; background: var(--surface); border-radius: 999px; overflow: hidden; }
+.split .bar i { display: block; height: 100%; background: var(--kadi); border-radius: 999px; }
+.budget-note { margin: 0; font-size: 0.8rem; color: var(--ink-2); }
+
+/* ── Chips ── */
+.suggestions, .quick { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px;
+  font-size: 0.9rem; cursor: pointer; transition: border-color .15s, background .15s, transform .12s; white-space: nowrap;
+}
+.chip:hover:not(:disabled) { border-color: var(--juniper); background: var(--juniper-soft); }
+.chip:active:not(:disabled) { transform: scale(.97); }
+.chip:disabled { opacity: .5; cursor: default; }
+
+/* ── Loading / error ── */
+.typing { display: inline-flex; gap: 5px; padding: 6px 2px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--stone); animation: blink 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+.skeletons { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.skeleton { height: 150px; border-radius: var(--radius); background: linear-gradient(90deg, var(--fog-2) 25%, var(--surface) 50%, var(--fog-2) 75%); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; border: 1px solid var(--line); }
+.error-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-radius: 12px; background: var(--danger-soft); color: var(--danger); font-size: 0.92rem; }
+.error-box button { border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+.empty-box { padding: 14px; border-radius: 12px; border: 1px dashed var(--line); color: var(--ink-2); font-size: 0.92rem; }
+
+/* ── Composer dock ── */
+.dock {
+  position: sticky; bottom: 0; z-index: 10; max-width: 820px; width: 100%; margin-inline: auto;
+  padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--fog) 80%, transparent);
+  display: flex; flex-direction: column; gap: 10px;
+}
+body:not(.has-chat) .dock { position: static; background: none; order: 0; }
+body:not(.has-chat) .app { justify-content: flex-start; }
+body:not(.has-chat) .main { flex: 0 0 auto; }
+.composer {
+  display: flex; align-items: flex-end; gap: 8px; padding: 8px 8px 8px 8px; border-radius: 18px;
+  background: var(--surface); border: 1.5px solid var(--line); box-shadow: var(--shadow); transition: border-color .15s;
+}
+.composer:focus-within { border-color: var(--juniper); }
+.composer textarea {
+  flex: 1; min-width: 0; resize: none; border: 0; outline: 0; background: transparent; padding: 8px 10px;
+  font-size: 1.05rem; line-height: 1.6; max-height: 160px;
+}
+.composer textarea::placeholder { color: var(--stone); }
+.send {
+  flex: none; width: 44px; height: 44px; border-radius: 12px; border: 0; cursor: pointer;
+  background: var(--juniper); color: var(--on-juniper); display: grid; place-items: center; transition: opacity .15s, transform .12s;
+}
+.send:disabled { opacity: .35; cursor: default; }
+.send:active:not(:disabled) { transform: scale(.95); }
+.send svg { width: 22px; height: 22px; }
+.has-chat .quick { display: none; }
+body:not(.has-chat) .quick { justify-content: center; }
+.fineprint { margin: 0; text-align: center; font-size: 0.75rem; color: var(--stone); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { transform: scale(.9); } to { transform: none; } }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes drift { from { transform: translateX(-40px); } to { transform: translateX(60px); } }
+
+@media (max-width: 520px) {
+  .hero { padding-block: 28px 14px; }
+  .slot { grid-template-columns: 58px 1fr; gap: 8px; }
+  .bubble-user { max-width: 92%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ═════════ v2: voice, AI mode, bilingual ═════════ */
+:root { --rec: #B4352A; --rec-soft: #FBE9E6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rec: #F08A7C; --rec-soft: #33201C; } }
+:root[data-theme="dark"] { --rec: #F08A7C; --rec-soft: #33201C; }
+
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.mode-pill { font-size: 0.78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--line); color: var(--stone); background: var(--surface); }
+.mode-pill.ai { color: var(--juniper); border-color: transparent; background: var(--juniper-soft); }
+.mode-pill.ai::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--juniper); margin-inline-end: 6px; vertical-align: 1px; }
+.mode-pill.warn { color: var(--kadi); background: var(--kadi-soft); border-color: transparent; }
+
+.offline-bar { max-width: 820px; width: 100%; margin: 0 auto 6px; padding: 8px 14px; border-radius: 10px; background: var(--kadi-soft); color: var(--ink); font-size: 0.88rem; }
+
+/* composer icons */
+.icon-btn { flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--juniper); cursor: pointer; display: grid; place-items: center; transition: border-color .15s, background .15s, transform .12s; }
+.icon-btn:hover:not(:disabled) { border-color: var(--juniper); background: var(--juniper-soft); }
+.icon-btn:active:not(:disabled) { transform: scale(.95); }
+.icon-btn:disabled { opacity: .4; cursor: default; }
+.icon-btn svg { width: 22px; height: 22px; }
+
+/* recorder panel (replaces the composer while active) */
+.recorder { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--rec); box-shadow: var(--shadow); animation: rise .2s ease-out; }
+.recorder[data-phase="processing"], .recorder[data-phase="requesting"] { border-color: var(--line); }
+.rec-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rec-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--rec); flex: none; }
+.recorder[data-phase="recording"] .rec-dot { animation: pulse 1.2s ease-in-out infinite; }
+.recorder[data-phase="processing"] .rec-dot, .recorder[data-phase="requesting"] .rec-dot { background: transparent; border: 2px solid var(--juniper); border-top-color: transparent; animation: spin .8s linear infinite; }
+.rec-state { font-weight: 600; flex: 1; min-width: 12ch; }
+.rec-time { font-variant-numeric: tabular-nums; color: var(--ink-2); direction: ltr; }
+.rec-meter { display: inline-flex; align-items: center; gap: 3px; height: 26px; }
+.rec-meter i { display: block; width: 4px; height: 100%; border-radius: 2px; background: var(--rec); transform: scaleY(.12); transform-origin: center; transition: transform .06s linear; }
+.recorder:not([data-phase="recording"]) .rec-meter { display: none; }
+.rec-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.rec-btn { border-radius: 10px; padding: 8px 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 0.92rem; }
+.rec-btn svg { width: 16px; height: 16px; }
+.rec-btn.stop { border: 0; background: var(--rec); color: #fff; }
+.rec-btn.cancel { border: 1px solid var(--line); background: transparent; }
+.rec-privacy { margin: 0; font-size: 0.75rem; color: var(--stone); }
+
+.voice-msg { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; padding: 9px 14px; border-radius: 12px; font-size: 0.88rem; }
+.voice-msg.ok { background: var(--juniper-soft); color: var(--ink); }
+.voice-msg.error { background: var(--danger-soft); color: var(--danger); }
+.voice-actions, .error-actions { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.voice-msg button { border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 999px; padding: 3px 12px; cursor: pointer; font-size: 0.85rem; }
+
+/* messages */
+.via-voice { font-size: 0.72rem; color: var(--stone); }
+.mode-tag { font-size: 0.7rem; font-weight: 600; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line); }
+.mode-tag.ai { color: var(--juniper); background: var(--juniper-soft); border-color: transparent; }
+.mode-tag.local { color: var(--stone); }
+.msg.bot[data-lang="en"] .bot-text, .msg.bot[data-lang="en"] .bot-question { font-family: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif; }
+.card p.note { margin: 0; font-size: 0.9rem; color: var(--ink); font-weight: 500; }
+.msg-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.listen-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 3px 12px 3px 10px; font-size: 0.82rem; cursor: pointer; color: var(--ink-2); }
+.listen-btn svg { width: 16px; height: 16px; color: var(--juniper); }
+.listen-btn[aria-pressed="true"] { border-color: var(--juniper); background: var(--juniper-soft); color: var(--juniper); }
+.tts-note { font-size: 0.8rem; color: var(--stone); }
+.error-box button.use-local { border-style: dashed; }
+
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.8); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* in-Claude preview */
+.stop-btn { margin-inline-start: auto; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 1px 12px; font-size: 0.8rem; cursor: pointer; color: var(--ink-2); }
+.stop-btn:hover { border-color: var(--danger); color: var(--danger); }
+.loading-hint { margin: 0; font-size: 0.8rem; color: var(--stone); }
+.preview-note { margin: 0; text-align: center; font-size: 0.78rem; color: var(--ink-2); background: var(--kadi-soft); border-radius: 10px; padding: 6px 12px; }
+.has-chat .preview-note { display: none; }
+
+</style>
+</head>
+<body>
+
+<div class="app" id="app" dir="rtl" lang="ar">
+  <header class="topbar">
+    <a class="brand" href="#" id="brandLink" aria-label="BahaGuide AI — الرئيسية">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25 L11 13 L15 18 L21 8 L29 25 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 25 h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="brand-name">BahaGuide <b>AI</b></span>
+    </a>
+    <div class="top-actions">
+      <span class="mode-pill" id="modePill" hidden></span>
+      <button class="ghost-btn" id="newChat" type="button" hidden>محادثة جديدة</button>
+    </div>
+  </header>
+
+  <div class="offline-bar" id="offlineBar" role="status" hidden>لا يوجد اتصال بالإنترنت. سؤالك محفوظ، وتقدر تعيد المحاولة أول ما يرجع الاتصال.</div>
+
+  <div class="context-bar" id="contextBar" hidden aria-label="المعلومات المحفوظة">
+    <span class="context-label">أتذكر:</span>
+    <div class="context-pills" id="contextPills"></div>
+  </div>
+
+  <main class="main" id="main">
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <svg class="ridges" viewBox="0 0 800 220" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ridge r3" d="M0 150 L70 118 L130 132 L210 92 L290 120 L360 84 L450 112 L520 76 L610 108 L690 90 L800 118 L800 220 L0 220Z"/>
+        <path class="ridge r2" d="M0 172 L90 140 L160 156 L250 124 L330 150 L420 118 L500 146 L590 120 L680 144 L800 130 L800 220 L0 220Z"/>
+        <path class="ridge r1" d="M0 196 L110 170 L200 184 L300 160 L400 182 L500 158 L610 180 L720 164 L800 176 L800 220 L0 220Z"/>
+        <g class="terraces"><path d="M300 176 h60 M292 184 h78 M284 192 h96"/><path d="M560 172 h52 M552 180 h70"/></g>
+        <rect class="fog f1" x="-200" y="100" width="520" height="40" rx="20"/>
+        <rect class="fog f2" x="400" y="128" width="460" height="34" rx="17"/>
+      </svg>
+      <p class="eyebrow">منطقة الباحة · جبال السروات</p>
+      <h1 id="heroTitle">BahaGuide <span>AI</span></h1>
+      <p class="tagline">دليلك الذكي لاكتشاف الباحة</p>
+      <p class="hero-note" id="heroNote">اسألني بلهجتك عن الغابات والمطاعم الشعبية والقرى التراثية، أو اطلب جدول يوم كامل. <span lang="en" dir="ltr">English works too.</span></p>
+    </section>
+
+    <ol class="messages" id="messages" aria-live="polite" aria-label="المحادثة"></ol>
+  </main>
+
+  <div class="dock" id="dock">
+    <form class="composer" id="composer" autocomplete="off">
+      <label class="sr-only" for="input">اكتب سؤالك</label>
+      <textarea id="input" name="message" rows="1" maxlength="1000" dir="auto" placeholder="وش تبي تسوي في الباحة؟" enterkeyhint="send"></textarea>
+      <button class="icon-btn mic" id="mic" type="button" aria-label="سجّل سؤالك بصوتك" title="سجّل سؤالك بصوتك (عربي أو English)" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-3.5 0h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="send" id="send" type="submit" aria-label="إرسال" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m0 0l6-6m-6 6l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+
+    <section class="recorder" id="recorder" aria-label="تسجيل صوتي" hidden>
+      <div class="rec-row">
+        <span class="rec-dot" id="recDot" aria-hidden="true"></span>
+        <span class="rec-state" id="recState" role="status">جاري التسجيل…</span>
+        <span class="rec-time" id="recTime" aria-label="مدة التسجيل">0:00</span>
+        <span class="rec-meter" id="recMeter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="rec-actions">
+        <button class="rec-btn cancel" id="recCancel" type="button">إلغاء</button>
+        <button class="rec-btn stop" id="recStop" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg>
+          إنهاء وتحويل لنص
+        </button>
+      </div>
+      <p class="rec-privacy" id="recPrivacy"></p>
+    </section>
+
+    <div class="voice-msg" id="voiceMsg" role="status" aria-live="polite" hidden></div>
+    <div class="quick" id="quick" role="list" aria-label="اقتراحات سريعة">
+      <button type="button" class="chip" role="listitem" data-q="أماكن طبيعية">أماكن طبيعية</button>
+      <button type="button" class="chip" role="listitem" data-q="مطاعم شعبية">مطاعم شعبية</button>
+      <button type="button" class="chip" role="listitem" data-q="عطني جدول يوم">جدول يوم</button>
+      <button type="button" class="chip" role="listitem" data-q="أماكن عائلية">أماكن عائلية</button>
+      <button type="button" class="chip" role="listitem" data-q="أماكن تاريخية">أماكن تاريخية</button>
+      <button type="button" class="chip" role="listitem" data-q="أماكن تصوير">أماكن تصوير</button>
+    </div>
+    <p class="preview-note" id="previewNote" hidden>هذه معاينة داخل Claude: المحادثة تعمل، أما التسجيل الصوتي فالمنصة تمنع الميكروفون هنا، وهو متاح في النسخة الكاملة.</p>
+    <p class="fineprint">الأماكن من مصادر رسمية موثّقة. تأكد من ساعات العمل في Google Maps قبل الطلعة.</p>
+  </div>
+</div>
+
+<script>window.BAHAGUIDE_STANDALONE = true;</script>
+<script type="module">
+// lang.js
+// Language helpers shared by browser and server.
+//   detectLang(text)          → { lang: 'ar'|'en', arabic, latin, mixed }
+//   requestedLang(text)       → 'ar' | 'en' | null   (explicit "reply in English" / "بالعربي")
+//   replyLang(text, ctx)      → the language the answer should use
+
+const AR = /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/g;
+const LATIN = /[A-Za-z]/g;
+
+function detectLang(text) {
+  const s = String(text || '');
+  const arabic = (s.match(AR) || []).length;
+  const latin = (s.match(LATIN) || []).length;
+  // Arabic wins ties and near-ties: an Arabic sentence with an English place name is still Arabic.
+  const empty = arabic === 0 && latin === 0;
+  const lang = !empty && latin > arabic * 1.5 ? 'en' : 'ar';
+  return { lang, arabic, latin, mixed: arabic > 0 && latin > 0, empty };
+}
+
+const ASK_EN = /\b(in|reply in|answer in|speak|respond in)\s+english\b|بالانجليزي|بالإنجليزي|بالانقليزي|باللغة الانجليزية|باللغة الإنجليزية|انجليش|in english please/i;
+const ASK_AR = /\b(in|reply in|answer in|speak|respond in)\s+arabic\b|بالعربي|باللغة العربية|بالعربية/i;
+
+function requestedLang(text) {
+  const s = String(text || '');
+  if (ASK_EN.test(s)) return 'en';
+  if (ASK_AR.test(s)) return 'ar';
+  return null;
+}
+
+/** Explicit request in this message > standing preference > detected language. */
+function replyLang(text, ctx = {}) {
+  return requestedLang(text) || ctx.preferredLang || detectLang(text).lang;
+}
+
+// i18n.js
+// English support for the LOCAL guide (used when the AI model is not configured
+// or the user explicitly chooses the local guide).
+//
+//   englishGist(text)     → Arabic keywords the Arabic analyzer understands
+//                           ("2 day plan for my family, 500 SAR" → "يومين جدول عائلة 500 ريال")
+//   localize(res, 'en')   → the same structured answer with English text
+//
+// Place names stay as the verified sources write them (Arabic), with the English
+// name when the dataset has one. Nothing new is generated here.
+
+const NUM = { one: 1, a: 1, an: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+const n = (w) => (/^\d+$/.test(w) ? Number(w) : NUM[String(w).toLowerCase()] ?? null);
+
+// [regex, arabic gist (string or fn of match)]
+const RULES = [
+  [/\b(popular|traditional|local|authentic|saudi)\s+(restaurants?|food|dishes|cuisine|meals?)\b/i, 'مطاعم شعبية'],
+  [/\b(where (?:can|do|should|could) (?:i|we) eat|where to eat|restaurants?|food|eat|eating|lunch|dinner|breakfast|hungry|grill|mandi)\b/i, 'مطعم'],
+  [/\b(coffee(?: shop)?s?|caf[eé]s?|latte)\b/i, 'مقهى'],
+  [/\b(forests?|woods|woodland|juniper|trees)\b/i, 'غابة'],
+  [/\b(nature|natural|green(?:ery)?|mountains?|waterfalls?|valleys?|parks?|outdoors?|hik(?:e|ing)|scenery|fog|mist|picnic)\b/i, 'طبيعة'],
+  [/\b(histor(?:y|ic|ical)|heritage|old villages?|museums?|castles?|forts?|fortresses?|traditional villages?)\b/i, 'تاريخي'],
+  [/\b(archa?eolog\w*|ruins|inscriptions?|ancient)\b/i, 'اثار'],
+  [/\b(kids?|child(?:ren)?|toddlers?|bab(?:y|ies)|playgrounds?)\b/i, 'اطفال'],
+  [/\b(famil(?:y|ies)|my wife|my husband|my parents)\b/i, 'عائلة'],
+  [/\b(photo(?:s|graphy|graph)?|pictures?|instagram(?:mable)?|views?|viewpoints?|sunsets?|panoram\w*)\b/i, 'تصوير'],
+  [/\b(quiet|calm|peaceful|relax(?:ing|ed)?|tranquil|no crowds?|not crowded|away from crowds)\b/i, 'هادي'],
+  [/\b(activit(?:y|ies)|things to do|what to do|fun|adventures?|horse ?riding|events?)\b/i, 'انشطة'],
+  [/\b(itinerary|schedule|day trip|plan(?:ning)?|program(?:me)?|full day|whole day)\b/i, 'جدول'],
+  [/\b(two|2)\s*-?\s*days?\b/i, 'يومين'],
+  [/\b(\d+|three|four|five|six|seven)\s*-?\s*days?\b/i, (m) => `${n(m[1])} ايام`],
+  [/\b(a|one|1|full|whole)\s*-?\s*day\b/i, 'يوم كامل'],
+  [/\b(?:a )?week(?:end)?\b/i, (m) => (/end/i.test(m[0]) ? 'ويكند' : 'اسبوع')],
+  [/\b(two|2)\s*hours?\b/i, 'ساعتين'],
+  [/\b(\d+|three|four|five|six)\s*hours?\b/i, (m) => `${n(m[1])} ساعات`],
+  [/\bhalf(?: a)? day\b/i, 'نص يوم'],
+  [/\b(\d{2,6})\s*(?:sar|riyals?|sr|saudi riyals?)\b/i, (m) => `${m[1]} ريال`],
+  [/\b(?:sar|sr)\s*(\d{2,6})\b/i, (m) => `${m[1]} ريال`],
+  [/\bbudget\b(?:\s+(?:of|is|around|about))?\s*(\d{2,6})?/i, (m) => (m[1] ? `ميزانية ${m[1]}` : 'ميزانية')],
+  [/\b(cheap|affordable|low[- ]cost|budget[- ]friendly)\b/i, 'رخيص'],
+  [/\b(\d+|two|three|four|five|six|seven|eight|nine|ten)\s+(?:people|persons|adults|of us|travell?ers|guests)\b/i, (m) => `${n(m[1])} اشخاص`],
+  [/\bwe(?: are|'re)\s+(\d+|two|three|four|five|six|seven|eight|nine|ten)\b/i, (m) => `${n(m[1])} اشخاص`],
+  [/\b(my wife and i|my husband and i|honeymoon|couple)\b/i, 'انا وزوجتي'],
+  [/\b(friends|buddies|the guys|mates)\b/i, 'اصحاب'],
+  [/\b(alone|solo|by myself|just me|on my own)\b/i, 'لحالي'],
+  [/\b(where (?:should|can|do) (?:i|we) go|where to go|places to visit|what to see|recommend\w*|suggest\w*|attractions?|sightseeing|places|best spots?|must[- ]see)\b/i, 'وين اروح'],
+  [/^\s*(hi|hello|hey|salam|good (?:morning|evening))\b/i, 'مرحبا'],
+  [/^\s*(thanks|thank you|great|awesome|perfect)\b/i, 'شكرا'],
+  [/\b(more|other options|others|another one|anything else|show me more)\b/i, 'غيرها'],
+  [/\b(morning)\b/i, 'الصبح'], [/\b(afternoon)\b/i, 'العصر'], [/\b(evening|night)\b/i, 'الليل'],
+  [/\bbaljurashi\b/i, 'بلجرشي'], [/\b(?:al[- ]?)?mandaq\b/i, 'المندق'], [/\b(?:al[- ]?)?makh?wah?\b/i, 'المخواة'],
+  [/\b(qilwah|qilwa|qalwa)\b/i, 'قلوة'], [/\bbani hass?an\b/i, 'بني حسن'], [/\b(?:al[- ]?)?atawl[ai]h?\b/i, 'الاطاولة'],
+  [/\b(?:al[- ]?)?aqiq\b/i, 'العقيق'], [/\btihama\b/i, 'تهامة'],
+  [/\b(?:al[- ]?)?baha\b/i, 'الباحة'],
+  [/\briyadh\b/i, 'الرياض'], [/\bjedd?ah\b/i, 'جدة'], [/\babha\b/i, 'ابها'], [/\btaif\b/i, 'الطائف'], [/\b(mecca|makkah)\b/i, 'مكة'],
+  [/\bdammam\b/i, 'الدمام'], [/\b(dubai)\b/i, 'دبي'], [/\b(alula|al-ula)\b/i, 'العلا'], [/\btabuk\b/i, 'تبوك'], [/\bmedina\b/i, 'المدينة المنورة'],
+];
+
+function englishGist(text) {
+  const s = String(text || '');
+  if (!/[A-Za-z]/.test(s)) return '';
+  const out = [];
+  for (const [re, ar] of RULES) {
+    const m = s.match(re);
+    if (m) out.push(typeof ar === 'function' ? ar(m) : ar);
+  }
+  // Bare number answer ("5") passes through unchanged
+  return out.join(' ');
+}
+
+// ─────────────────────────── output ───────────────────────────
+
+const CAT_EN = { forest: 'Forest', park: 'Park / garden', mountain: 'Mountain & nature reserve', waterfall: 'Waterfall / valley', heritage: 'Heritage village', museum: 'Museum', restaurant: 'Restaurant', cafe: 'Cafe', farm: 'Tourist farm', activity: 'Activity' };
+const CUISINE_EN = { 'أكلات شعبية': 'traditional food', 'أكلات شعبية ووجبات': 'traditional food & meals', 'فطور شعبي — تميس وفول': 'traditional breakfast (tamees & foul)', 'وجبات': 'meals', 'أكلات شعبية وفطائر': 'traditional food & pies', 'مطعم ومخبز': 'restaurant & bakery' };
+const ZONE_EN = { 'مدينة الباحة وما حولها': 'Al-Baha city and around', 'شمال الباحة: الأطاولة وبني حسن والمندق': 'North: Al-Atawla, Bani Hassan, Al-Mandaq', 'تهامة: المخواة وقلوة': 'Tihama: Al-Makhwah and Qilwah', 'جنوب الباحة: بلجرشي': 'South: Baljurashi', 'شرق الباحة': 'East of Al-Baha' };
+const SLOT_EN = { morning: 'Morning', noon: 'Noon', afternoon: 'Afternoon', evening: 'Evening' };
+const DAY_EN = { 'اليوم الأول': 'Day 1', 'اليوم الثاني': 'Day 2', 'اليوم الثالث': 'Day 3', 'اليوم الرابع': 'Day 4' };
+const NOTE_EN = {
+  'ابدأ بدري قبل الزحمة، والجو غالبًا ألطف الصبح.': 'Start early, before the crowds; mornings are usually the most pleasant.',
+  'غدا شعبي داخل مدينة الباحة.': 'Traditional lunch in Al-Baha city.',
+  'إطلالات وجو هادي للعصرية.': 'Views and a calm afternoon.',
+  'قهوة المساء في المدينة.': 'Evening coffee in the city.',
+  'على طريقك شمالًا، ابدأ بالقرية التراثية.': 'Heading north, start with the heritage village.',
+  'الشلالات والممشى أجمل في أول النهار.': 'The waterfalls and walkway are nicest early in the day.',
+  'غدا في المندق.': 'Lunch in Al-Mandaq.',
+  'مساحات وألعاب للأطفال وأنتم راجعين.': 'Open space and play areas for the kids on the way back.',
+  'وقفة على طريق الرجعة.': 'A stop on the way back.',
+  'تهامة أدفأ من السراة، فالأفضل تنزل بدري.': 'Tihama is warmer than the highlands, so go down early.',
+  'ما عندي مطعم موثّق في المخواة أو قلوة، فالأفضل تتغدى في الباحة قبل النزول أو بعد الرجعة.': 'I have no verified restaurant in Al-Makhwah or Qilwah, so have lunch in Al-Baha before going down or after coming back.',
+  'بعد الرجعة للباحة.': 'After returning to Al-Baha.',
+  'فطور شعبي في بلجرشي.': 'Traditional breakfast in Baljurashi.',
+};
+const SPLIT_EN = { 'الأكل والقهوة': 'Food & coffee', 'البنزين والمشاوير': 'Fuel & driving', 'احتياط وأنشطة': 'Buffer & activities' };
+const SUGGEST_EN = {
+  'أماكن طبيعية': 'Nature spots', 'مطاعم شعبية': 'Popular restaurants', 'جدول يوم': 'Plan my day', 'أماكن عائلية': 'Family places',
+  'أماكن تاريخية': 'Historical places', 'أماكن تصوير': 'Photo spots', 'وين آكل بعدها؟': 'Where to eat after?', 'عطني جدول يوم': 'Plan a day for me',
+  'أماكن للأطفال': 'Places for kids', 'مقاهي في الباحة': 'Cafes in Al-Baha', 'عطني جدول يومين': 'Plan 2 days for me', 'غيّر الميزانية': 'Change the budget',
+  'أبي أماكن تاريخية أكثر': 'More historical places', 'غيرها': 'Show me more',
+};
+const QUESTION_EN = {
+  peopleCount: 'How many people are you, roughly? I’ll split the budget per person.',
+  interests: 'What matters most to you: nature and forests, traditional food, or heritage places?',
+};
+const GROUP_EN = { family: 'for the family', friends: 'for you and your friends', couple: 'for you two', solo: 'for you' };
+
+function placeName(c) { return c?.nameEn || c?.name || ''; }
+
+function introEn(res) {
+  const ctx = res.context || {};
+  const first = placeName(res.places?.[0]);
+  const quiet = res.intent === 'quiet' || ((['nature', 'forest'].includes(res.intent)) && ctx.preferences?.includes('quiet'));
+  const base = {
+    nature: `For nature, ${first} is a great choice 👌`,
+    forest: `Al-Baha’s best-known forests start with ${first} 🌲`,
+    quiet: `For nature and calm, ${first} is a good fit 👌`,
+    historical: 'Here are the main verified heritage and history spots 🏛️',
+    archaeological: 'Here are verified archaeological and heritage sites in Al-Baha 🏺',
+    family: 'Here are family-friendly places 👨‍👩‍👧‍👦',
+    kids: 'For kids, these places have play areas and open space 🧒',
+    photography: 'For photography, these are the best views 📸',
+    activities: 'Here are places with things to do 🚶',
+    cafe: 'Here are registered cafes in Al-Baha ☕',
+    restaurant: 'Here are restaurants in Al-Baha 🍽️',
+    popular_restaurant: 'Here are traditional (popular) restaurants in Al-Baha 🍲',
+    general: 'Al-Baha has a lot of variety 🌿 Here are the top spots:',
+  }[res.intent] || 'Here are places that fit your request:';
+  let text = quiet && first ? `For nature and calm, ${first} is a good fit 👌` : base;
+  if (res.flags?.more) text = 'Sure, here are other options 👇';
+  if (res.flags?.refreshed) text = `Updated for what you told me 👍 ${text}`;
+  const bits = [];
+  if (res.intent === 'kids') { /* the intro already says it */ } else if ((ctx.hasKids || ctx.preferences?.includes('kids')) && res.intent !== 'kids' && !['restaurant', 'popular_restaurant', 'cafe'].includes(res.intent)) bits.push('I put places with kids’ play areas first');
+  else if (ctx.group === 'family' && !['restaurant', 'popular_restaurant', 'cafe', 'family'].includes(res.intent)) bits.push('I focused on family-friendly places');
+  if (ctx.preferences?.includes('quiet') && res.intent !== 'quiet' && ['nature', 'forest'].includes(res.intent)) bits.push('and the quietest ones first');
+  if (bits.length) text += ` ${bits.join(' ')}.`;
+  return text;
+}
+
+function noticeEn(t) {
+  if (t.includes('دليل الأكلات الشعبية')) return 'These restaurants come from the Al-Baha Municipality traditional-food directory. Ratings, prices and hours are only shown from a reliable source, so open them in Google Maps for details.';
+  if (t.includes('دليل أمانة منطقة الباحة') && t.includes('المقاهي')) return 'These cafes come from the Al-Baha Municipality directory. Open them in Google Maps for ratings and hours.';
+  if (t.includes('النتائج الأولى من')) return 'The first results are live from Google Maps; the rest come from the Al-Baha Municipality directory.';
+  if (t.includes('أول 4 أيام')) return 'The plan covers the first 4 days; repeat favourites or ask me for more places for the remaining days.';
+  if (t.includes('أكثر من يوم')) return 'If you have more than one day, tell me and I’ll extend the plan.';
+  if (t.includes('أسعار المطاعم وساعات العمل')) return 'Restaurant prices and hours are only shown from a reliable source, so check them in Google Maps before you go.';
+  if (t.includes('الخادم غير متاح')) return 'The server is unavailable, so this answer comes from the verified data saved in the app.';
+  return t;
+}
+
+function textEn(res) {
+  const ctx = res.context || {};
+  if (res.flags?.empty) return 'Tell me what you’d like to do in Al-Baha and I’ll sort it out 👌';
+  if (res.flags?.outOfScope) return 'This version covers the Al-Baha region only 🙏 If you’re visiting Al-Baha, I can help with places, restaurants and plans.';
+  switch (res.intent) {
+    case 'greeting': return 'Hi there 👋 I’m BahaGuide, your guide to Al-Baha. Tell me what you’re after: nature, traditional food, heritage places, or a full-day plan?';
+    case 'thanks': return 'You’re welcome 🌿 Ask me anything else about Al-Baha.';
+    case 'unknown': return 'I didn’t quite get that 🙏 I can help with nature spots, traditional restaurants, cafes, heritage places, or plan a day or more for you.';
+    case 'context_update': {
+      const got = [ctx.group && { family: 'family', friends: 'friends', solo: 'solo', couple: 'couple' }[ctx.group], ctx.peopleCount && `${ctx.peopleCount} people`, ctx.budget && `${ctx.budget} SAR`, ctx.durationDays && `${ctx.durationDays} day(s)`].filter(Boolean).join(', ');
+      return `Got it, noted: ${got || 'your details'} 👍${res.question ? '' : ' What would you like to start with?'}`;
+    }
+    case 'itinerary': {
+      const it = res.itinerary;
+      const days = it?.halfDay ? null : it?.days.length || 1;
+      const dur = it?.halfDay ? `a short visit (~${ctx.hours} hours)` : days === 1 ? 'a full day' : `${days} days`;
+      return `Here’s a plan for ${dur}${ctx.group ? ` ${GROUP_EN[ctx.group]}` : ''} 🗓️ ordered by time and area so you don’t drive back and forth.`;
+    }
+    case 'budget': {
+      const b = res.budget;
+      return b ? `Got it, your budget is ${b.total} SAR${b.days > 1 ? ` for ${b.days} days` : ''} 👍 These open nature and heritage spots suit any budget; most spending goes on food and driving.`
+        : 'On a tight budget? No problem 👌 These nature and heritage spots are open and suit any budget.';
+    }
+    default:
+      if (!res.places?.length) return res.flags?.more ? 'That’s all the verified places I have for this request 🙏 Want to try another type?' : 'I couldn’t find verified places matching exactly 🙏 Try one of these:';
+      return introEn(res);
+  }
+}
+
+/** English type label for one card (used by the AI path too). */
+function localizeCard(c) {
+  if (!c || c.live) return c;
+  const cuisine = c.type?.includes('—') ? c.type.split('—')[1].trim() : null;
+  return { ...c, type: `${CAT_EN[c.category] || c.category}${cuisine ? ` — ${CUISINE_EN[cuisine] || cuisine}` : ''}` };
+}
+
+function localize(res, lang) {
+  if (lang !== 'en' || !res) return res;
+  const out = { ...res, lang: 'en' };
+  out.text = textEn(res);
+  if (res.question) out.question = { ...res.question, text: QUESTION_EN[res.question.key] || res.question.text };
+  out.notices = (res.notices || []).map(noticeEn);
+  out.suggestions = (res.suggestions || []).map((s) => SUGGEST_EN[s] || s);
+  out.places = (res.places || []).map(localizeCard);
+  if (res.itinerary) {
+    out.itinerary = {
+      ...res.itinerary,
+      days: res.itinerary.days.map((d) => ({
+        ...d,
+        title: DAY_EN[d.title] || (res.itinerary.halfDay ? `Short plan (~${res.context?.hours} hours)` : d.title),
+        zoneLabel: ZONE_EN[d.zoneLabel] || d.zoneLabel,
+        slots: d.slots.map((s) => ({ ...s, label: SLOT_EN[s.key] || s.label, note: s.note ? NOTE_EN[s.note] || s.note : null, place: s.place ? { ...s.place, type: CAT_EN[s.place.category] || s.place.type } : null })),
+      })),
+    };
+  }
+  if (res.budget) out.budget = { ...res.budget, split: res.budget.split.map((x) => ({ ...x, label: SPLIT_EN[x.label] || x.label })) };
+  return out;
+}
+
+// places.js
+// BahaGuide AI — verified places dataset for Al-Baha region (v1).
+//
+// RULES FOR THIS FILE
+// - Every entry must come from a cited public source (see `sources`).
+// - Never add ratings, prices, opening hours or coordinates here unless a
+//   reliable source states them. Live ratings/hours come only from the
+//   Google Places provider on the server (see server/providers/places.js).
+// - `zone` is used for geographic ordering of itineraries:
+//     city    = Al-Baha city & immediate surroundings (Sarawat)
+//     north   = Al-Atawla, Bani Hassan, Al-Mandaq (north along the Sarawat)
+//     south   = Baljurashi and the south
+//     tihama  = Al-Makhwah, Qilwah (lowlands below the escarpment)
+//     east    = Al-Aqiq, Al-Qura and the east
+
+const SOURCES = {
+  amanaFood: { label: 'أمانة منطقة الباحة — دليل الأكلات الشعبية', url: 'https://baha.gov.sa/ar/Albums/Sites?parent=60&type=830&category=Shopping' },
+  amanaParks: { label: 'أمانة منطقة الباحة — المنتزهات', url: 'https://baha.gov.sa/ar/Albums/Sites?type=6&category=Entertainment' },
+  amanaHeritage: { label: 'أمانة منطقة الباحة — المواقع التراثية والقرى', url: 'https://baha.gov.sa/ar/Albums/Sites?type=19&category=Heritage' },
+  amanaMuseums: { label: 'أمانة منطقة الباحة — المتاحف', url: 'https://baha.gov.sa/ar/Albums/Sites?type=12&category=Heritage' },
+  amanaCafes: { label: 'أمانة منطقة الباحة — المقاهي', url: 'https://baha.gov.sa/ar/Albums/Sites?type=8&category=Entertainment' },
+  amanaFalls: { label: 'أمانة منطقة الباحة — الشلالات والأودية', url: 'https://baha.gov.sa/ar/Albums/Sites?type=20&category=Entertainment' },
+  amanaFarms: { label: 'أمانة منطقة الباحة — المزارع السياحية', url: 'https://baha.gov.sa/ar/Albums/Sites?type=15&category=Entertainment' },
+  spaRaghadan: { label: 'وكالة الأنباء السعودية (واس) — غابة رغدان', url: 'https://spa.gov.sa/N2611834' },
+  spaKhaira: { label: 'وكالة الأنباء السعودية (واس) — غابة خيرة', url: 'https://www.spa.gov.sa/N2080956' },
+  spaMishari: { label: 'وكالة الأنباء السعودية (واس) — متنزه الأمير مشاري', url: 'https://www.spa.gov.sa/N2637573' },
+  spaDheeAin: { label: 'وكالة الأنباء السعودية (واس) — قرية ذي عين', url: 'https://www.spa.gov.sa/N2002564' },
+  spaKhalaf: { label: 'وكالة الأنباء السعودية (واس) — الخلف والخليف', url: 'https://www.spa.gov.sa/2267676' },
+  saudipediaShada: { label: 'سعوديبيديا — جبل شدا الأعلى', url: 'https://saudipedia.com/%D8%AC%D8%A8%D9%84-%D8%B4%D8%AF%D8%A7-%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89' },
+  visitHussam: { label: 'روح السعودية — منتزه الأمير حسام', url: 'https://www.visitsaudi.com/ar/al-baha/attractions/prince-hussam-park' },
+  visitAtawla: { label: 'روح السعودية — قرية الأطاولة التراثية', url: 'https://www.visitsaudi.com/ar/al-baha/attractions/al-atawilah-heritage-village' },
+};
+
+// category → Arabic label shown on the card
+const CATEGORY_LABELS = {
+  forest: 'غابة',
+  park: 'منتزه / حديقة',
+  mountain: 'جبل ومحمية طبيعية',
+  waterfall: 'شلال / وادي',
+  heritage: 'قرية تراثية وأثرية',
+  museum: 'متحف',
+  restaurant: 'مطعم',
+  cafe: 'مقهى',
+  farm: 'مزرعة سياحية',
+  activity: 'نشاط',
+};
+
+const P = (o) => ({ tags: [], features: [], zone: 'city', ...o });
+
+const PLACES = [
+  // ───────────── Nature & forests ─────────────
+  P({
+    id: 'raghadan',
+    name: 'غابة رغدان',
+    nameEn: 'Raghadan Forest',
+    category: 'forest',
+    area: 'الباحة',
+    zone: 'city',
+    description: 'على قمم السروات غرب مدينة الباحة، بأشجار العرعر والضباب وإطلالة على تهامة. فيها ممشى السحاب وجسر معلّق ومساحات خضراء واسعة وألعاب للأطفال.',
+    features: ['ممشى السحاب', 'جسر معلّق', '14 منطقة ألعاب', 'حديقة خزامى تطل على تهامة', 'مقاهٍ ومطاعم داخل المنتزه'],
+    tags: ['nature', 'forest', 'green', 'quiet', 'family', 'kids', 'photography', 'activities'],
+    tip: 'للهدوء: الصباح الباكر وأيام الأسبوع، لأن الزحمة تزيد في الصيف والإجازات.',
+    featured: true,
+    sources: ['spaRaghadan', 'amanaParks'],
+  }),
+  P({
+    id: 'khaira',
+    name: 'غابة خيرة',
+    nameEn: 'Khaira Forest',
+    category: 'forest',
+    area: 'بني حسن',
+    zone: 'north',
+    description: 'غابة في محافظة بني حسن فيها شلالات طبيعية تنحدر للوادي، وممشى بطول 800 متر، وبحيرتان، وجلسات، وألعاب أطفال.',
+    features: ['منتزه الشلال', 'ممشى 800 م', 'بحيرتان', 'ألعاب أطفال', 'مصليات'],
+    tags: ['nature', 'forest', 'green', 'quiet', 'family', 'kids', 'photography', 'activities', 'waterfall'],
+    sources: ['spaKhaira', 'amanaFalls'],
+  }),
+  P({
+    id: 'mishari',
+    name: 'متنزه الأمير مشاري',
+    nameEn: 'Prince Mishari Park',
+    category: 'park',
+    area: 'بني حسن',
+    zone: 'north',
+    description: 'متنزه في بني حسن بمسطحات خضراء وممرات مشاة مظللة وملعب ومنطقة ألعاب للأطفال، وتقام فيه فعاليات وعروض شعبية في موسم الصيف.',
+    features: ['مسطحات خضراء', 'ممرات مشاة', 'منطقة ألعاب أطفال', 'ملعب كرة', 'فعاليات صيفية'],
+    tags: ['nature', 'green', 'family', 'kids', 'activities'],
+    sources: ['spaMishari'],
+  }),
+  P({
+    id: 'hussam',
+    name: 'منتزه الأمير حسام',
+    nameEn: 'Prince Hussam Park',
+    category: 'park',
+    area: 'الباحة',
+    zone: 'city',
+    description: 'منتزه جبلي بإطلالات بانورامية وحدائق وهواء عليل، مناسب للعائلات ولمن يدور الهدوء.',
+    tags: ['nature', 'green', 'quiet', 'family', 'photography'],
+    sources: ['visitHussam', 'amanaParks'],
+  }),
+  P({
+    id: 'shada',
+    name: 'جبل شدا الأعلى',
+    nameEn: 'Jabal Shada Al-A\'la',
+    category: 'mountain',
+    area: 'المخواة',
+    zone: 'tihama',
+    description: 'جبل بارتفاع يقارب 2202 متر شمال شرق المخواة، ومحمية طبيعية مساحتها نحو 68 كم² فيها العرعر والزيتون البري وأشجار البن.',
+    tags: ['nature', 'quiet', 'photography'],
+    sources: ['saudipediaShada'],
+  }),
+  P({
+    id: 'shahba-garden',
+    name: 'حديقة شهبة',
+    category: 'park',
+    area: 'الباحة — شهبة',
+    zone: 'city',
+    description: 'حديقة عامة مدرجة في دليل المنتزهات بموقع أمانة منطقة الباحة.',
+    tags: ['nature', 'green', 'family'],
+    sources: ['amanaParks'],
+  }),
+  P({
+    id: 'sultan-garden',
+    name: 'حديقة الأمير سلطان بن سلمان',
+    category: 'park',
+    area: 'الباحة',
+    zone: 'city',
+    description: 'حديقة عامة مدرجة في دليل المنتزهات بموقع أمانة منطقة الباحة.',
+    tags: ['nature', 'green', 'family'],
+    sources: ['amanaParks'],
+  }),
+  P({
+    id: 'barhrah',
+    name: 'وادي برحرح',
+    category: 'waterfall',
+    area: 'المندق',
+    zone: 'north',
+    description: 'وادٍ في المندق مدرج في دليل الشلالات والأودية بموقع أمانة منطقة الباحة.',
+    tags: ['nature', 'quiet', 'photography'],
+    sources: ['amanaFalls'],
+  }),
+  P({
+    id: 'qamaa-dam',
+    name: 'سد القمع',
+    category: 'waterfall',
+    area: 'بلجرشي',
+    zone: 'south',
+    description: 'سد في بلجرشي مدرج في دليل الشلالات والأودية بموقع أمانة منطقة الباحة.',
+    tags: ['nature', 'quiet', 'photography'],
+    sources: ['amanaFalls'],
+  }),
+  P({
+    id: 'salam-garden',
+    name: 'حديقة السلام',
+    category: 'park',
+    area: 'بلجرشي',
+    zone: 'south',
+    description: 'حديقة عامة في بلجرشي مدرجة في دليل المنتزهات بموقع أمانة منطقة الباحة.',
+    tags: ['nature', 'green', 'family'],
+    sources: ['amanaParks'],
+  }),
+
+  // ───────────── Heritage & archaeology ─────────────
+  P({
+    id: 'dhee-ain',
+    name: 'قرية ذي عين الأثرية',
+    nameEn: 'Dhee Ain Heritage Village',
+    category: 'heritage',
+    area: 'المخواة',
+    zone: 'tihama',
+    description: 'قرية حجرية مبنية على جبل من الرخام الأبيض، فيها 49 بيتًا حجريًا من دور إلى أربعة أدوار، وعين ماء جارية طوال السنة تسقي مزارع الموز والريحان والكادي.',
+    features: ['جبل رخام أبيض', '49 بيتًا حجريًا', 'عين ماء جارية', 'مزارع موز وريحان'],
+    tags: ['historical', 'archaeological', 'photography', 'family'],
+    featured: true,
+    sources: ['spaDheeAin', 'amanaHeritage'],
+  }),
+  P({
+    id: 'khalaf-khalif',
+    name: 'قريتا الخلف والخليف',
+    nameEn: 'Al-Khalaf and Al-Khalif',
+    category: 'heritage',
+    area: 'قلوة',
+    zone: 'tihama',
+    description: 'قريتان أثريتان في قلوة تعود بداياتهما لأوائل القرن الثالث الهجري، فيهما نحو 27 نقشًا إسلاميًا بالخط الكوفي على صخور البازلت، ومسجد تاريخي وبئر قديمة.',
+    features: ['نقوش كوفية', 'مسجد تاريخي', 'بئر دغيفقة', 'حصون قديمة'],
+    tags: ['historical', 'archaeological', 'photography'],
+    sources: ['spaKhalaf'],
+  }),
+  P({
+    id: 'atawla',
+    name: 'قرية الأطاولة التراثية',
+    nameEn: 'Al-Atawilah Heritage Village',
+    category: 'heritage',
+    area: 'الأطاولة',
+    zone: 'north',
+    description: 'قرية تراثية على بوابة الباحة الشمالية، بعمارة جبلية وحصون قديمة وسوق ربوع قريش الشعبي.',
+    features: ['عمارة جبلية', 'حصون تاريخية', 'سوق ربوع قريش'],
+    tags: ['historical', 'archaeological', 'photography'],
+    sources: ['visitAtawla'],
+  }),
+  P({
+    id: 'bakhroush',
+    name: 'قرية حصون بخروش بن علاس',
+    category: 'heritage',
+    area: 'القرى',
+    zone: 'east',
+    description: 'قرية تراثية في محافظة القرى مدرجة في دليل المواقع التراثية بموقع أمانة منطقة الباحة.',
+    tags: ['historical'],
+    sources: ['amanaHeritage'],
+  }),
+  P({
+    id: 'central-museum',
+    name: 'المتحف المركزي في الباحة',
+    category: 'museum',
+    area: 'الباحة',
+    zone: 'city',
+    description: 'متحف في مدينة الباحة مدرج في دليل المتاحف بموقع أمانة منطقة الباحة.',
+    tags: ['historical', 'family'],
+    sources: ['amanaMuseums'],
+  }),
+  P({
+    id: 'shamlani-museum',
+    name: 'متحف الشملاني',
+    category: 'museum',
+    area: 'الأطاولة',
+    zone: 'north',
+    description: 'متحف في الأطاولة مدرج في دليل المتاحف بموقع أمانة منطقة الباحة.',
+    tags: ['historical'],
+    sources: ['amanaMuseums'],
+  }),
+
+  // ───────────── Activities & farms ─────────────
+  P({
+    id: 'fal-alez',
+    name: 'مركز فال العز للفروسية',
+    category: 'activity',
+    area: 'العقيق',
+    zone: 'east',
+    description: 'مركز فروسية في العقيق مدرج ضمن المزارع والوجهات السياحية بموقع أمانة منطقة الباحة.',
+    tags: ['activities'],
+    sources: ['amanaFarms'],
+  }),
+  P({
+    id: 'basatin-alloz',
+    name: 'مزرعة بساتين اللوز',
+    category: 'farm',
+    area: 'بني ظبيان',
+    zone: 'city',
+    description: 'مزرعة سياحية مدرجة في دليل المزارع السياحية بموقع أمانة منطقة الباحة.',
+    tags: ['activities', 'nature', 'family'],
+    sources: ['amanaFarms'],
+  }),
+
+  // ───────────── Restaurants (Amanah popular-food directory) ─────────────
+  P({ id: 'taheel-hijaz', name: 'مطعم طاهي الحجاز للأكلات الشعبية', category: 'restaurant', cuisine: 'أكلات شعبية', area: 'الباحة', address: 'حي البساتين، طريق الملك فهد', zone: 'city', description: 'مطعم أكلات شعبية مدرج في دليل الأكلات الشعبية بأمانة الباحة.', tags: ['popular'], sources: ['amanaFood'] }),
+  P({ id: 'reef-shorooq', name: 'مطعم ريف الشروق للأكلات الشعبية', category: 'restaurant', cuisine: 'أكلات شعبية', area: 'الباحة', address: 'حي التلال، طريق الملك فهد', zone: 'city', description: 'مطعم أكلات شعبية مدرج في دليل الأكلات الشعبية بأمانة الباحة.', tags: ['popular'], sources: ['amanaFood'] }),
+  P({ id: 'shabiyat-bilad', name: 'شعبيات البلاد', category: 'restaurant', cuisine: 'أكلات شعبية', area: 'الباحة', address: 'السوق، شارع القدس', zone: 'city', description: 'محل أكلات شعبية في منطقة السوق، مدرج في دليل الأكلات الشعبية بأمانة الباحة.', tags: ['popular'], sources: ['amanaFood'] }),
+  P({ id: 'rooh-deerti', name: 'مطعم روح ديرتي', category: 'restaurant', cuisine: 'أكلات شعبية ووجبات', area: 'الباحة', address: 'حي النزهة، طريق الملك عبدالعزيز', zone: 'city', description: 'مطعم وجبات مدرج في دليل الأكلات الشعبية بأمانة الباحة.', tags: ['popular'], sources: ['amanaFood'] }),
+  P({ id: 'areekat-zad', name: 'عريكة زاد', category: 'restaurant', cuisine: 'أكلات شعبية', area: 'الباحة', address: 'حي الرحاب، طريق الملك عبدالعزيز', zone: 'city', description: 'محل أكلات شعبية مدرج في دليل الأكلات الشعبية بأمانة الباحة.', tags: ['popular', 'breakfast'], sources: ['amanaFood'] }),
+  P({ id: 'tamees-nakheel', name: 'تميس وفوال النخيل', category: 'restaurant', cuisine: 'فطور شعبي — تميس وفول', area: 'الباحة', address: 'حي النزهة، طريق الملك عبدالعزيز', zone: 'city', description: 'فوال وتميس، مدرج في دليل الأكلات الشعبية بأمانة الباحة.', tags: ['popular', 'breakfast'], sources: ['amanaFood'] }),
+  P({ id: 'baha-nakheel', name: 'مطعم باحة النخيل', category: 'restaurant', cuisine: 'وجبات', area: 'الباحة', address: 'حي السحاب، طريق الملك عبدالعزيز', zone: 'city', description: 'مطعم وجبات مدرج في دليل الأكلات الشعبية بأمانة الباحة.', tags: ['popular'], sources: ['amanaFood'] }),
+  P({ id: 'janabeen', name: 'مطعم الجنابين للأكلات الشعبية', category: 'restaurant', cuisine: 'أكلات شعبية', area: 'بلجرشي', address: 'حي الرهوة، شارع عمرو بن قيس', zone: 'south', description: 'مطعم أكلات شعبية في بلجرشي، مدرج في دليل الأكلات الشعبية بأمانة الباحة.', tags: ['popular'], sources: ['amanaFood'] }),
+  P({ id: 'kanan', name: 'كنان مأكولات شعبية وفطائر', category: 'restaurant', cuisine: 'أكلات شعبية وفطائر', area: 'بلجرشي', address: 'طريق الملك عبدالعزيز', zone: 'south', description: 'أكلات شعبية وفطائر في بلجرشي، مدرج في دليل الأكلات الشعبية بأمانة الباحة.', tags: ['popular', 'breakfast'], sources: ['amanaFood'] }),
+  P({ id: 'assaf', name: 'مطعم العساف للأكلات الشعبية', category: 'restaurant', cuisine: 'أكلات شعبية', area: 'المندق', address: 'حي العدل', zone: 'north', description: 'مطعم أكلات شعبية في المندق، مدرج في دليل الأكلات الشعبية بأمانة الباحة.', tags: ['popular'], sources: ['amanaFood'] }),
+  P({ id: 'ramadi', name: 'مطعم ومخبز الرمادي', category: 'restaurant', cuisine: 'مطعم ومخبز', area: 'المندق', address: 'حي البدر، شارع المقداد بن سعد', zone: 'north', description: 'مطعم ومخبز في المندق، مدرج في دليل الأكلات الشعبية بأمانة الباحة.', tags: ['popular', 'breakfast'], sources: ['amanaFood'] }),
+
+  // ───────────── Cafes (Amanah cafe directory — names only) ─────────────
+  P({ id: 'cafe-tawla', name: 'مقهى طاولة', category: 'cafe', area: 'الباحة', zone: 'city', description: 'مقهى مدرج في دليل المقاهي بموقع أمانة منطقة الباحة.', tags: ['cafe'], sources: ['amanaCafes'] }),
+  P({ id: 'cafe-kalma', name: 'كالما', category: 'cafe', area: 'الباحة', zone: 'city', description: 'مقهى مدرج في دليل المقاهي بموقع أمانة منطقة الباحة.', tags: ['cafe'], sources: ['amanaCafes'] }),
+  P({ id: 'cafe-seneen', name: 'مقهى سينين', category: 'cafe', area: 'الباحة', zone: 'city', description: 'مقهى مدرج في دليل المقاهي بموقع أمانة منطقة الباحة.', tags: ['cafe'], sources: ['amanaCafes'] }),
+  P({ id: 'cafe-soul', name: 'سول كافي', category: 'cafe', area: 'الباحة', zone: 'city', description: 'مقهى مدرج في دليل المقاهي بموقع أمانة منطقة الباحة.', tags: ['cafe'], sources: ['amanaCafes'] }),
+  P({ id: 'cafe-8oz', name: 'مقهى 8oz', category: 'cafe', area: 'الباحة', zone: 'city', description: 'مقهى مدرج في دليل المقاهي بموقع أمانة منطقة الباحة.', tags: ['cafe'], sources: ['amanaCafes'] }),
+  P({ id: 'cafe-layali', name: 'ليالي زمان', category: 'cafe', area: 'الباحة', zone: 'city', description: 'مقهى مدرج في دليل المقاهي بموقع أمانة منطقة الباحة.', tags: ['cafe'], sources: ['amanaCafes'] }),
+];
+
+// Google Maps search link — built from the real name + location, never a made-up place.
+function mapsUrl(place) {
+  if (place.mapsUrl) return place.mapsUrl;
+  const parts = [place.name];
+  if (place.address) parts.push(place.address);
+  const areaHasBaha = (place.area || '').includes('الباحة');
+  if (place.area && !areaHasBaha) parts.push(place.area);
+  parts.push('الباحة');
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(parts.join(' '));
+}
+
+function getPlace(id) {
+  return PLACES.find((p) => p.id === id);
+}
+
+// engine.js
+// BahaGuide AI — conversation engine (runs in the browser and in Node).
+// Pure functions, no randomness: same input + same context → same output.
+//
+//   analyze(message, context)  → { intent, intents, entities, context }
+//   compose(analysis, options) → response object rendered by the UI
+//   respond(message, context)  → analyze + compose (local, no network)
+
+
+
+
+// ─────────────────────────── Normalisation ───────────────────────────
+
+const DIACRITICS = /[ً-ٰٟۖ-ۭ]/g;
+
+function normalize(text) {
+  return String(text || '')
+    .replace(DIACRITICS, '')
+    .replace(/ـ/g, '') // tatweel
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/ء/g, '')
+    .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const PREFIXES = ['وبال', 'وال', 'بال', 'فال', 'كال', 'ولل', 'لل', 'ال', 'و', 'ب', 'ف', 'ل'];
+
+function tokenVariants(token) {
+  const out = new Set([token]);
+  for (const p of PREFIXES) {
+    if (token.startsWith(p) && token.length - p.length >= 2) out.add(token.slice(p.length));
+  }
+  return out;
+}
+
+function prepare(message) {
+  const norm = normalize(message);
+  const tokens = norm ? norm.split(' ') : [];
+  const variants = new Set();
+  for (const t of tokens) for (const v of tokenVariants(t)) variants.add(v);
+  return { norm, padded: ` ${norm} `, tokens, variants };
+}
+
+const N = (list) => list.map(normalize);
+
+function hasAny(prep, words = [], phrases = []) {
+  for (const w of words) if (prep.variants.has(w)) return true;
+  for (const ph of phrases) if (prep.padded.includes(` ${ph} `) || prep.padded.includes(` ${ph}`)) return true;
+  return false;
+}
+
+// ─────────────────────────── Lexicon ───────────────────────────
+
+const LEX = {
+  popular_restaurant: {
+    words: N(['شعبي', 'شعبية', 'شعبيات', 'تميس', 'عريكة', 'مطبق', 'مطبقة', 'معصوب', 'فول', 'فوال', 'حنيذ', 'بلدي']),
+    phrases: N(['اكل شعبي', 'اكلات شعبية', 'مطاعم شعبية', 'مطعم شعبي']),
+  },
+  restaurant: {
+    words: N(['مطعم', 'مطاعم', 'اكل', 'ناكل', 'اكلة', 'اكلات', 'جوعان', 'جوعانين', 'جعنا', 'غدا', 'غداء', 'عشا', 'عشاء', 'فطور', 'افطار', 'وجبة', 'وجبات', 'مندي', 'مشويات', 'مشاوي', 'مطبخ', 'نتغدى', 'نتعشى', 'اتغدى', 'اتعشى']),
+    phrases: N(['وين اكل', 'وين ناكل', 'ابي اكل', 'ابغى اكل']),
+  },
+  cafe: {
+    words: N(['قهوة', 'قهوه', 'كوفي', 'كافيه', 'كافي', 'كافيهات', 'مقهى', 'مقاهي', 'كوفيهات', 'لاتيه', 'قهاوي']),
+    phrases: [],
+  },
+  forest: {
+    words: N(['غابة', 'غابات', 'غابه', 'عرعر', 'اشجار', 'شجر']),
+    phrases: [],
+  },
+  nature: {
+    words: N(['طبيعة', 'طبيعي', 'طبيعية', 'اخضر', 'خضراء', 'خضرة', 'خضره', 'جبال', 'جبل', 'شلال', 'شلالات', 'وادي', 'اودية', 'ضباب', 'منتزه', 'متنزه', 'منتزهات', 'متنزهات', 'تنزه', 'نتنزه', 'حديقة', 'حدائق', 'كشتة', 'مطر', 'غيم', 'نزهة']),
+    phrases: N(['جو حلو', 'هوا نقي', 'مكان مفتوح']),
+  },
+  historical: {
+    words: N(['تاريخي', 'تاريخية', 'تاريخ', 'تراث', 'تراثي', 'تراثية', 'قديم', 'قديمة', 'قلعة', 'قلاع', 'حصن', 'حصون', 'متحف', 'متاحف', 'تاريخيه']),
+    phrases: N(['قرية تراثية', 'قرى تراثية']),
+  },
+  archaeological: {
+    words: N(['اثري', 'اثرية', 'اثار', 'آثار', 'نقوش', 'نقش']),
+    phrases: [],
+  },
+  kids: {
+    words: N(['اطفال', 'عيال', 'عيالي', 'عيالنا', 'بزران', 'بزارين', 'صغار', 'ولدي', 'بنتي', 'اولاد', 'اولادي', 'ملاهي', 'طفل', 'اطفالي']),
+    phrases: [],
+  },
+  family: {
+    words: N(['عائلة', 'عايلة', 'عائلتي', 'عايلتي', 'عائلات', 'عوائل', 'عوايل', 'اهلي', 'الاهل', 'زوجتي', 'زوجي', 'المدام', 'اسرة', 'اسرتي', 'عائلي', 'عائلية', 'عائليه']),
+    phrases: [],
+  },
+  photography: {
+    words: N(['تصوير', 'اصور', 'نصور', 'صور', 'كاميرا', 'اطلالة', 'اطلالات', 'مطل', 'منظر', 'مناظر', 'بانوراما', 'سناب', 'انستا', 'فوتوغرافي']),
+    phrases: [],
+  },
+  quiet: {
+    words: N(['هادي', 'هادئ', 'هادية', 'هادئة', 'هدوء', 'رايق', 'رايقة', 'سكون', 'استرخاء', 'روقان', 'هاديه']),
+    phrases: N(['بدون زحمة', 'مافيه زحمة', 'ما فيه زحمة', 'بعيد عن الزحمة', 'بعيد عن الناس', 'ما ابي زحمة', 'مابي زحمة']),
+  },
+  activities: {
+    words: N(['انشطة', 'نشاط', 'فعاليات', 'فعالية', 'مغامرة', 'مغامرات', 'تسلية', 'فروسية', 'خيل', 'ممشى', 'مشي', 'هايكنج', 'العاب', 'وناسة', 'ونسة', 'انبسط', 'نستانس', 'استانس']),
+    phrases: N(['وش اسوي', 'ايش اسوي', 'وش نسوي', 'ايش نسوي', 'وش اسوي في الباحة']),
+  },
+  itinerary: {
+    words: N(['جدول', 'برنامج', 'خطة', 'خطه', 'رحلة', 'مسار', 'يومين', 'ايام', 'تخطيط', 'رتبلي', 'جدولي']),
+    phrases: N(['يوم كامل', 'اليوم كله', 'رتب لي', 'نظم لي', 'عندي يوم', 'جدول يوم', 'برنامج يوم', 'نص يوم', 'نصف يوم', 'عندي ساعات', 'عندي ساعتين']),
+  },
+  budget: {
+    words: N(['ميزانية', 'ميزانيتي', 'ميزانيتنا', 'ريال', 'ريالات', 'رخيص', 'رخيصة', 'اقتصادي', 'اقتصادية', 'تكلفة', 'فلوس', 'مبلغ']),
+    phrases: N(['كم يكلف', 'على قد الحال', 'بدون ما نكلف']),
+  },
+  general: {
+    words: N(['اماكن', 'مكان', 'سياحة', 'سياحية', 'معالم', 'وجهات', 'انصحني', 'اقترح', 'تقترح', 'اقتراحات', 'حلوة', 'مشاهير', 'زيارة', 'ازور', 'نزور', 'اروح', 'نروح', 'فسحة', 'نطلع', 'اطلع', 'مشاوير']),
+    phrases: N(['وين اروح', 'وين نروح', 'وش فيه', 'ايش فيه', 'وش احسن', 'ايش احسن', 'وش تنصح', 'وش في الباحة']),
+  },
+};
+
+const GREETING = { words: N(['السلام', 'سلام', 'مرحبا', 'هلا', 'اهلا', 'هاي', 'هلو', 'مساء', 'صباح']), phrases: [] };
+const THANKS = { words: N(['شكرا', 'مشكور', 'مشكورين', 'تسلم', 'يعطيك', 'جزاك', 'ممتاز', 'حلو', 'تمام']), phrases: N(['الله يعطيك العافية', 'يعطيك العافية']) };
+const MORE = { words: N(['غيرها', 'غيره', 'غيرهم', 'زيادة', 'اكثر', 'بدائل', 'بديل', 'كمان']), phrases: N(['خيارات ثانية', 'اماكن ثانية', 'مطاعم ثانية', 'غير كذا', 'في غيرها', 'فيه غيرها', 'عطني غيرها', 'عطني اكثر']) };
+const NEGATIVE_FOOD_CONTEXT = { words: N(['سوق', 'اسواق']), phrases: [] };
+
+const OTHER_CITIES = N(['الرياض', 'جدة', 'جده', 'ابها', 'الطائف', 'مكة', 'مكه', 'الدمام', 'الخبر', 'العلا', 'تبوك', 'جازان', 'نجران', 'حائل', 'بريدة', 'القصيم', 'النماص', 'دبي', 'القاهرة', 'خميس']);
+const OTHER_CITY_PHRASES = N(['المدينة المنورة', 'خميس مشيط']);
+
+// Areas inside Al-Baha region (mapped to itinerary zones)
+const AREAS = [
+  { words: N(['بلجرشي']), area: 'بلجرشي', zone: 'south' },
+  { words: N(['المندق', 'مندق']), area: 'المندق', zone: 'north' },
+  { words: N(['المخواة', 'مخواة']), area: 'المخواة', zone: 'tihama' },
+  { words: N(['قلوة', 'قلوه']), area: 'قلوة', zone: 'tihama' },
+  { words: N(['تهامة', 'تهامه']), area: 'تهامة', zone: 'tihama' },
+  { words: N(['حسن']), phrase: normalize('بني حسن'), area: 'بني حسن', zone: 'north' },
+  { words: N(['الاطاولة', 'اطاولة']), area: 'الأطاولة', zone: 'north' },
+  { words: N(['العقيق', 'عقيق']), area: 'العقيق', zone: 'east' },
+  { words: [], phrase: normalize('محافظة القرى'), area: 'القرى', zone: 'east' },
+];
+
+// Intent priority (first match wins as the primary intent)
+const PRIORITY = ['popular_restaurant', 'restaurant', 'cafe', 'forest', 'archaeological', 'historical', 'nature', 'photography', 'activities', 'kids', 'quiet', 'family', 'budget', 'general'];
+
+const INTENTS = ['restaurant', 'popular_restaurant', 'cafe', 'nature', 'forest', 'historical', 'archaeological', 'family', 'kids', 'photography', 'quiet', 'activities', 'itinerary', 'budget', 'general'];
+
+// ─────────────────────────── Numbers ───────────────────────────
+
+const WORD_NUMBERS = [
+  ['الفين', 2000], ['الفين وخمسمية', 2500], ['ثلاثة الاف', 3000], ['ثلاث الاف', 3000], ['الف', 1000],
+  ['تسعمية', 900], ['ثمانمية', 800], ['سبعمية', 700], ['ستمية', 600], ['خمسمية', 500], ['خمسميه', 500], ['خمسمائة', 500],
+  ['اربعمية', 400], ['اربعميه', 400], ['ثلاثمية', 300], ['ثلاثميه', 300], ['ميتين', 200], ['مئتين', 200], ['مية', 100], ['ميه', 100], ['مئة', 100], ['مائة', 100],
+].map(([w, n]) => [normalize(w), n]);
+
+const SMALL_NUMBERS = new Map([
+  ['واحد', 1], ['وحده', 1], ['اثنين', 2], ['ثنين', 2], ['اثنان', 2], ['ثلاث', 3], ['ثلاثه', 3], ['اربع', 4], ['اربعه', 4],
+  ['خمس', 5], ['خمسه', 5], ['ست', 6], ['سته', 6], ['سبع', 7], ['سبعه', 7], ['ثمان', 8], ['ثمانيه', 8], ['تسع', 9], ['تسعه', 9], ['عشر', 10], ['عشره', 10],
+].map(([w, n]) => [normalize(w), n]));
+
+function smallNumber(token) {
+  if (!token) return null;
+  if (/^\d+$/.test(token)) return Number(token);
+  if (SMALL_NUMBERS.has(token)) return SMALL_NUMBERS.get(token);
+  const stripped = token.replace(/^(?:ل|ب|و|ال)/, '');
+  if (/^\d+$/.test(stripped)) return Number(stripped);
+  return SMALL_NUMBERS.get(stripped) ?? null;
+}
+
+// ─────────────────────────── Entity extraction ───────────────────────────
+
+function extractEntities(message, prep = prepare(message)) {
+  const e = {};
+  const { norm, padded } = prep;
+
+  // Budget: "500 ريال", "ميزانيتي 500", "ميزانية الف", "بـ 300"
+  let m = norm.match(/(\d{2,6})\s*(?:ريال|ريالات|رس|sar)/) || norm.match(/(?:ميزانيه|ميزانيتي|ميزانيتنا|بميزانيه|بميزانيتي)\s*(?:حوالي|تقريبا|تقريبا|كذا|هي|تبلغ)?\s*(\d{2,6})/);
+  if (m) e.budget = Number(m[1]);
+  if (e.budget == null && hasAny(prep, LEX.budget.words, LEX.budget.phrases)) {
+    for (const [w, n] of WORD_NUMBERS) {
+      if (padded.includes(` ${w} `) || padded.includes(` ب${w} `) || padded.includes(`${w} ريال`)) { e.budget = n; break; }
+    }
+  }
+  if (hasAny(prep, N(['رخيص', 'رخيصة', 'اقتصادي', 'اقتصادية']), N(['على قد الحال']))) e.budgetLevel = 'low';
+
+  // Duration in days
+  if (/(?:^|\s)(?:يومين|ليومين|بيومين)(?:\s|$)/.test(norm)) e.durationDays = 2;
+  m = norm.match(/(\d+|[\p{L}]+)\s*(?:ايام|يوم)(?=\s|$)/u);
+  if (m && e.durationDays == null) {
+    const n = smallNumber(m[1]);
+    if (n && n >= 1 && n <= 14) e.durationDays = n;
+  }
+  if (e.durationDays == null && /(?:^|\s)(?:يوم كامل|اليوم كله|جدول يوم|برنامج يوم|خطه يوم|عندي يوم|يوم واحد)(?:\s|$)/.test(norm)) e.durationDays = 1;
+  if (e.durationDays == null && /(?:^|\s)(?:اسبوع|الاسبوع)(?:\s|$)/.test(norm)) e.durationDays = 7;
+  if (e.durationDays == null && /(?:^|\s)(?:ويكند|الويكند|نهايه الاسبوع)(?:\s|$)/.test(norm)) e.durationDays = 2;
+
+  // Hours available
+  if (/(?:^|\s)ساعتين(?:\s|$)/.test(norm)) e.hours = 2;
+  m = norm.match(/(\d+|[\p{L}]+)\s*ساعات/u);
+  if (m && e.hours == null) { const n = smallNumber(m[1]); if (n) e.hours = n; }
+  if (e.hours == null && /(?:^|\s)(?:نص يوم|نصف يوم)(?:\s|$)/.test(norm)) e.hours = 5;
+
+  // People count
+  m = norm.match(/(\d+|[\p{L}]+)\s*(?:اشخاص|شخص|افراد|نفر|انفار|اشخاص)/u) || norm.match(/(?:احنا|عددنا|نحن)\s*(\d+|[\p{L}]+)/u);
+  if (m) { const n = smallNumber(m[1]); if (n && n >= 1 && n <= 50) e.peopleCount = n; }
+
+  // Group
+  if (/(?:^|\s)(?:انا وزوجتي|انا وزوجي|انا والمدام|شهر عسل)(?:\s|$)/.test(norm)) { e.group = 'couple'; e.peopleCount ??= 2; }
+  else if (hasAny(prep, LEX.family.words) || hasAny(prep, LEX.kids.words)) e.group = 'family';
+  else if (hasAny(prep, N(['اصدقاء', 'اصدقائي', 'اصحاب', 'اصحابي', 'ربعي', 'الربع', 'شباب', 'خوياي', 'الخويا', 'خوياني', 'رفقتي', 'رفاقي']))) e.group = 'friends';
+  else if (hasAny(prep, N(['وحدي', 'لحالي', 'بروحي', 'لوحدي', 'بمفردي']), N(['انا بس']))) { e.group = 'solo'; e.peopleCount ??= 1; }
+
+  if (hasAny(prep, LEX.kids.words)) e.hasKids = true;
+
+  // Preferences
+  const prefs = [];
+  if (hasAny(prep, LEX.quiet.words, LEX.quiet.phrases)) prefs.push('quiet');
+  if (hasAny(prep, N(['اخضر', 'خضراء', 'خضرة', 'خضره', 'خضار']))) prefs.push('green');
+  if (hasAny(prep, LEX.photography.words)) prefs.push('photography');
+  if (e.hasKids) prefs.push('kids');
+  if (prefs.length) e.preferences = prefs;
+
+  // Time of day
+  if (hasAny(prep, N(['الصبح', 'صباحا', 'الصباح', 'بدري']))) e.timeOfDay = 'morning';
+  else if (hasAny(prep, N(['العصر', 'عصرا']))) e.timeOfDay = 'afternoon';
+  else if (hasAny(prep, N(['الليل', 'بالليل', 'المساء', 'مسا', 'الليله']))) e.timeOfDay = 'evening';
+
+  // Area within Al-Baha
+  for (const a of AREAS) {
+    if ((a.words.length && hasAny(prep, a.words)) || (a.phrase && padded.includes(` ${a.phrase} `))) { e.area = a.area; e.zone = a.zone; break; }
+  }
+
+  return e;
+}
+
+// ─────────────────────────── Intent detection ───────────────────────────
+
+function detectIntents(message, prep = prepare(message)) {
+  const matched = new Set();
+  for (const [intent, lex] of Object.entries(LEX)) {
+    if (hasAny(prep, lex.words, lex.phrases)) matched.add(intent);
+  }
+  // "شعبي" next to "سوق" without food words is about a market, not a restaurant.
+  if (matched.has('popular_restaurant') && !matched.has('restaurant') && hasAny(prep, NEGATIVE_FOOD_CONTEXT.words)) {
+    matched.delete('popular_restaurant');
+  }
+  // Price words alone ("كم يكلف") inside a place question are not a budget request.
+  return matched;
+}
+
+function primaryIntent(matched) {
+  if (matched.has('itinerary')) return 'itinerary';
+  for (const i of PRIORITY) if (matched.has(i)) return i;
+  return null;
+}
+
+// ─────────────────────────── Context ───────────────────────────
+
+function createContext() {
+  return {
+    version: 1,
+    turn: 0,
+    group: null, // family | friends | solo | couple
+    hasKids: false,
+    peopleCount: null,
+    budget: null,
+    budgetLevel: null,
+    durationDays: null,
+    hours: null,
+    timeOfDay: null,
+    area: null,
+    zone: null,
+    interests: [], // intents the user showed interest in
+    preferences: [], // quiet, green, photography, kids
+    currentIntent: null,
+    lastPlaceIntent: null,
+    pendingQuestion: null,
+    asked: [], // question keys already asked — never asked twice
+    answers: {}, // question key → user answer
+    shown: [], // place ids already shown
+    preferredLang: null, // 'ar' | 'en' when the user asked for a language
+  };
+}
+
+const uniq = (arr) => [...new Set(arr)];
+
+function mergeContext(prev, entities, intents, primary) {
+  const ctx = { ...createContext(), ...prev };
+  ctx.interests = [...(prev?.interests || [])];
+  ctx.preferences = [...(prev?.preferences || [])];
+  ctx.asked = [...(prev?.asked || [])];
+  ctx.shown = [...(prev?.shown || [])];
+  ctx.answers = { ...(prev?.answers || {}) };
+  ctx.turn = (prev?.turn || 0) + 1;
+
+  for (const key of ['group', 'peopleCount', 'budget', 'budgetLevel', 'durationDays', 'hours', 'timeOfDay', 'area', 'zone']) {
+    if (entities[key] != null) ctx[key] = entities[key];
+  }
+  if (entities.hasKids) ctx.hasKids = true;
+  if (entities.group && entities.group !== 'family') ctx.hasKids = !!entities.hasKids;
+  if (entities.preferences) ctx.preferences = uniq([...ctx.preferences, ...entities.preferences]);
+
+  const interestIntents = [...intents].filter((i) => !['general', 'budget', 'itinerary', 'family'].includes(i));
+  if (interestIntents.length) ctx.interests = uniq([...interestIntents, ...ctx.interests]).slice(0, 8);
+  if (primary) ctx.currentIntent = primary;
+  if (primary && !['budget', 'general', 'itinerary'].includes(primary)) ctx.lastPlaceIntent = primary;
+
+  // Record answers to a pending question so it's never asked again.
+  if (ctx.pendingQuestion) {
+    const key = ctx.pendingQuestion;
+    const slotFor = { peopleCount: 'peopleCount', interests: 'interests', group: 'group', duration: 'durationDays' };
+    const slot = slotFor[key];
+    const answered = slot === 'interests' ? interestIntents.length > 0 : ctx[slot] != null;
+    if (answered) ctx.answers[key] = slot === 'interests' ? interestIntents : ctx[slot];
+    ctx.pendingQuestion = null; // a question is only pending for one turn
+  }
+  return ctx;
+}
+
+// ─────────────────────────── Analysis ───────────────────────────
+
+function analyze(message, prevContext) {
+  const prev = prevContext || createContext();
+  // English (or mixed) input is mapped to Arabic keywords; the original text is kept too.
+  const gist = englishGist(message);
+  const prep = prepare(gist ? `${message} ${gist}` : message);
+  const intents = detectIntents(message, prep);
+  const entities = extractEntities(message, prep);
+
+  // A bare number right after "كم عددكم؟" is the answer.
+  if (prev.pendingQuestion === 'peopleCount' && entities.peopleCount == null) {
+    const n = prep.tokens.length <= 3 ? prep.tokens.map(smallNumber).find((x) => x && x <= 50) : null;
+    if (n) entities.peopleCount = n;
+  }
+
+  // "أنا مع عائلتي" / "معي أطفال" alone describes who is travelling — it's context, not a search.
+  const groupOnly = intents.size > 0 && [...intents].every((i) => i === 'family' || i === 'kids');
+  const saysPlace = hasAny(prep, N(['مكان', 'اماكن', 'وين', 'عائليه', 'عائلية', 'ملاهي', 'العاب']));
+  if (groupOnly && !saysPlace) { intents.delete('family'); intents.delete('kids'); }
+
+  let primary = primaryIntent(intents);
+  const flags = {
+    greeting: hasAny(prep, GREETING.words) && prep.tokens.length <= 4 && !primary,
+    thanks: hasAny(prep, THANKS.words, THANKS.phrases) && prep.tokens.length <= 5 && !primary,
+    more: hasAny(prep, MORE.words, MORE.phrases),
+    outOfScope: false,
+    empty: prep.tokens.length === 0,
+  };
+
+  const mentionsBaha = prep.variants.has(normalize('باحة')) || prep.variants.has(normalize('الباحة'));
+  if (!mentionsBaha && (OTHER_CITIES.some((c) => prep.variants.has(c)) || OTHER_CITY_PHRASES.some((p) => prep.padded.includes(` ${p} `)))) {
+    flags.outOfScope = true;
+  }
+
+  // "غيرها" with no new intent → more of the last intent.
+  if (!primary && flags.more && prev.lastPlaceIntent) primary = prev.lastPlaceIntent;
+  // Only context changed (e.g. "احنا عائلة") and a previous request exists → refresh it.
+  const onlyContext = !primary && Object.keys(entities).length > 0;
+  if (onlyContext && prev.currentIntent) primary = prev.currentIntent;
+  // Only a budget was given → treat as budget unless a plan already exists
+  if (primary === 'budget' && prev.currentIntent === 'itinerary') primary = 'itinerary';
+
+  const context = mergeContext(prev, entities, intents, primary);
+  const asked = requestedLang(message);
+  if (asked) context.preferredLang = asked;
+  return {
+    message,
+    intent: primary || (onlyContext ? 'context_update' : (flags.greeting ? 'greeting' : flags.thanks ? 'thanks' : 'unknown')),
+    intents: [...intents],
+    entities,
+    flags: { ...flags, refreshed: onlyContext && !!prev.currentIntent },
+    context,
+  };
+}
+
+// ─────────────────────────── Retrieval ───────────────────────────
+
+const INTENT_FILTER = {
+  forest: (p) => p.category === 'forest',
+  nature: (p) => p.tags.includes('nature'),
+  quiet: (p) => p.tags.includes('quiet'),
+  historical: (p) => p.tags.includes('historical'),
+  archaeological: (p) => p.tags.includes('archaeological'),
+  family: (p) => p.tags.includes('family') && p.category !== 'restaurant' && p.category !== 'cafe',
+  kids: (p) => p.tags.includes('kids'),
+  photography: (p) => p.tags.includes('photography'),
+  activities: (p) => p.tags.includes('activities'),
+  cafe: (p) => p.category === 'cafe',
+  restaurant: (p) => p.category === 'restaurant',
+  popular_restaurant: (p) => p.category === 'restaurant' && p.tags.includes('popular'),
+  general: (p) => !['restaurant', 'cafe'].includes(p.category),
+  budget: (p) => !['restaurant', 'cafe'].includes(p.category),
+};
+
+const NATURE_LIKE = new Set(['nature', 'forest', 'quiet']);
+
+function scorePlace(p, intent, ctx) {
+  let s = 10;
+  const prefs = new Set(ctx.preferences);
+  if (prefs.has('quiet') && p.tags.includes('quiet')) s += 3;
+  if (prefs.has('green') && p.tags.includes('green')) s += 2;
+  if (prefs.has('photography') && p.tags.includes('photography')) s += 2;
+  if ((ctx.hasKids || prefs.has('kids')) && p.tags.includes('kids')) s += 4;
+  if (ctx.group === 'family' && p.tags.includes('family')) s += 2;
+  if (ctx.zone && p.zone === ctx.zone) s += 6;
+  if (ctx.area && p.area.includes(ctx.area)) s += 3;
+  if (p.featured) s += 3;
+  s += Math.min(p.features.length, 4) * 0.5 + (p.sources.length - 1);
+  for (const i of ctx.interests) if (i !== intent && INTENT_FILTER[i]?.(p)) s += 1;
+  if (p.id === 'raghadan' && (NATURE_LIKE.has(intent) || prefs.has('green'))) s += 100; // spec: Raghadan leads nature answers
+  return s;
+}
+
+function findPlaces(intent, ctx, { limit = 4, excludeShown = false, extraFilter } = {}) {
+  const filter = INTENT_FILTER[intent] || INTENT_FILTER.general;
+  let list = PLACES.filter(filter);
+  if (extraFilter) list = list.filter(extraFilter);
+  if (intent === 'general') {
+    // A mixed selection: best of each kind
+    const picks = ['raghadan', 'dhee-ain', 'khaira', 'hussam', 'atawla', 'khalaf-khalif'];
+    list = picks.map((id) => PLACES.find((p) => p.id === id));
+  }
+  if (excludeShown) {
+    const fresh = list.filter((p) => !ctx.shown.includes(p.id));
+    if (fresh.length) list = fresh;
+    else return [];
+  }
+  return list
+    .map((p, idx) => ({ p, s: scorePlace(p, intent, ctx), idx }))
+    .sort((a, b) => b.s - a.s || a.idx - b.idx)
+    .slice(0, limit)
+    .map((x) => x.p);
+}
+
+function toCard(p) {
+  return {
+    id: p.id,
+    name: p.name,
+    nameEn: p.nameEn || null,
+    type: p.cuisine ? `${CATEGORY_LABELS[p.category]} — ${p.cuisine}` : CATEGORY_LABELS[p.category] || p.category,
+    category: p.category,
+    description: p.description,
+    area: p.area,
+    address: p.address || null,
+    features: p.features || [],
+    tip: p.tip || null,
+    rating: p.rating ?? null,
+    userRatingCount: p.userRatingCount ?? null,
+    hours: p.hours ?? null,
+    price: p.price ?? null,
+    mapsUrl: mapsUrl(p),
+    sources: (p.sources || []).map((k) => (typeof k === 'string' ? SOURCES[k] : k)).filter(Boolean),
+    live: !!p.live,
+  };
+}
+
+// ─────────────────────────── Itinerary ───────────────────────────
+
+function hoursLabel(h) {
+  if (h === 1) return 'ساعة';
+  if (h === 2) return 'ساعتين';
+  if (h >= 3 && h <= 10) return `${h} ساعات`;
+  return `${h} ساعة`;
+}
+
+const ZONE_LABELS = { city: 'مدينة الباحة وما حولها', north: 'شمال الباحة: الأطاولة وبني حسن والمندق', tihama: 'تهامة: المخواة وقلوة', south: 'جنوب الباحة: بلجرشي', east: 'شرق الباحة' };
+const SLOT = { morning: { label: 'الصباح', icon: '🌅' }, noon: { label: 'الظهر', icon: '🍽️' }, afternoon: { label: 'العصر', icon: '🏞️' }, evening: { label: 'المساء', icon: '☕' } };
+
+const byId = (id) => PLACES.find((p) => p.id === id);
+
+function dayPlan(zone, ctx) {
+  const likesHistory = ctx.interests.some((i) => ['historical', 'archaeological'].includes(i));
+  const kids = ctx.hasKids || ctx.preferences.includes('kids');
+  const family = ctx.group === 'family' || kids;
+  switch (zone) {
+    case 'city':
+      return [
+        { slot: 'morning', place: byId('raghadan'), note: 'ابدأ بدري قبل الزحمة، والجو غالبًا ألطف الصبح.' },
+        { slot: 'noon', place: byId('taheel-hijaz'), note: 'غدا شعبي داخل مدينة الباحة.' },
+        { slot: 'afternoon', place: likesHistory ? byId('central-museum') : byId('hussam'), note: likesHistory ? null : 'إطلالات وجو هادي للعصرية.' },
+        { slot: 'evening', place: byId('cafe-tawla'), note: 'قهوة المساء في المدينة.' },
+      ];
+    case 'north':
+      return [
+        { slot: 'morning', place: likesHistory ? byId('atawla') : byId('khaira'), note: likesHistory ? 'على طريقك شمالًا، ابدأ بالقرية التراثية.' : 'الشلالات والممشى أجمل في أول النهار.' },
+        { slot: 'noon', place: byId('assaf'), note: 'غدا في المندق.' },
+        { slot: 'afternoon', place: likesHistory ? byId('khaira') : byId('barhrah'), note: null },
+        { slot: 'evening', place: family ? byId('mishari') : byId('atawla'), note: family ? 'مساحات وألعاب للأطفال وأنتم راجعين.' : 'وقفة على طريق الرجعة.' },
+      ];
+    case 'tihama':
+      return [
+        { slot: 'morning', place: byId('dhee-ain'), note: 'تهامة أدفأ من السراة، فالأفضل تنزل بدري.' },
+        { slot: 'noon', place: null, note: 'ما عندي مطعم موثّق في المخواة أو قلوة، فالأفضل تتغدى في الباحة قبل النزول أو بعد الرجعة.' },
+        { slot: 'afternoon', place: likesHistory || !ctx.interests.includes('nature') ? byId('khalaf-khalif') : byId('shada'), note: null },
+        { slot: 'evening', place: byId('cafe-kalma'), note: 'بعد الرجعة للباحة.' },
+      ];
+    case 'south':
+      return [
+        { slot: 'morning', place: byId('kanan'), note: 'فطور شعبي في بلجرشي.' },
+        { slot: 'noon', place: byId('janabeen'), note: null },
+        { slot: 'afternoon', place: byId('qamaa-dam'), note: null },
+        { slot: 'evening', place: family ? byId('salam-garden') : byId('cafe-seneen'), note: family ? null : 'بعد الرجعة للباحة.' },
+      ];
+    default:
+      return [];
+  }
+}
+
+function buildItinerary(ctx) {
+  const requested = ctx.durationDays || 1;
+  const days = Math.min(Math.max(requested, 1), 4);
+  const likesHistory = ctx.interests.some((i) => ['historical', 'archaeological'].includes(i));
+  let order = likesHistory ? ['city', 'tihama', 'north', 'south'] : ['city', 'north', 'tihama', 'south'];
+  if (ctx.zone && order.includes(ctx.zone)) order = [ctx.zone, ...order.filter((z) => z !== ctx.zone)];
+
+  const halfDay = ctx.hours != null && ctx.hours <= 5 && !ctx.durationDays;
+  const plan = [];
+  for (let d = 0; d < (halfDay ? 1 : days); d++) {
+    const zone = order[d];
+    let slots = dayPlan(zone, ctx);
+    if (halfDay) slots = slots.filter((s) => ['morning', 'noon'].includes(s.slot)).map((s, i) => ({ ...s, slot: i === 0 ? 'morning' : 'noon' }));
+    plan.push({
+      title: halfDay ? `برنامج ${hoursLabel(ctx.hours)} تقريبًا` : `اليوم ${['الأول', 'الثاني', 'الثالث', 'الرابع'][d]}`,
+      zoneLabel: ZONE_LABELS[zone],
+      slots: slots.map((s) => ({
+        key: s.slot,
+        label: SLOT[s.slot].label,
+        icon: SLOT[s.slot].icon,
+        place: s.place ? toCard(s.place) : null,
+        note: s.note || null,
+      })),
+    });
+  }
+  return { days: plan, requestedDays: requested, cappedAt: requested > 4 ? 4 : null, halfDay };
+}
+
+// ─────────────────────────── Budget ───────────────────────────
+
+function budgetSummary(ctx, days) {
+  if (!ctx.budget) return null;
+  const d = Math.max(days || ctx.durationDays || 1, 1);
+  const perDay = Math.round(ctx.budget / d);
+  const people = ctx.peopleCount || null;
+  const perPersonPerDay = people ? Math.round(ctx.budget / d / people) : null;
+  return {
+    total: ctx.budget,
+    days: d,
+    perDay,
+    people,
+    perPersonPerDay,
+    split: [
+      { label: 'الأكل والقهوة', share: 0.55, amount: Math.round(perDay * 0.55) },
+      { label: 'البنزين والمشاوير', share: 0.25, amount: Math.round(perDay * 0.25) },
+      { label: 'احتياط وأنشطة', share: 0.2, amount: Math.round(perDay * 0.2) },
+    ],
+    tight: perPersonPerDay != null && perPersonPerDay < 40,
+  };
+}
+
+// ─────────────────────────── Questions (never repeated) ───────────────────────────
+
+const QUESTIONS = {
+  peopleCount: 'كم عددكم تقريبًا؟ عشان أوزّع الميزانية على الأشخاص.',
+  interests: 'وش أكثر شي يهمك: طبيعة وغابات، أكل شعبي، ولا أماكن تراثية؟',
+};
+
+function maybeAsk(ctx, key) {
+  if (ctx.asked.includes(key)) return null;
+  if (key === 'peopleCount' && ctx.peopleCount != null) return null;
+  if (key === 'interests' && ctx.interests.length) return null;
+  ctx.asked.push(key);
+  ctx.pendingQuestion = key;
+  return { key, text: QUESTIONS[key] };
+}
+
+// ─────────────────────────── Text helpers ───────────────────────────
+
+const GROUP_LABEL = { family: 'عائلة', friends: 'شباب/أصدقاء', solo: 'لحالك', couple: 'زوجين' };
+
+function contextSummary(ctx) {
+  const items = [];
+  if (ctx.group) items.push({ key: 'group', label: GROUP_LABEL[ctx.group] });
+  if (ctx.hasKids) items.push({ key: 'kids', label: 'معكم أطفال' });
+  if (ctx.peopleCount) items.push({ key: 'peopleCount', label: `${ctx.peopleCount} أشخاص` });
+  if (ctx.budget) items.push({ key: 'budget', label: `${ctx.budget} ريال` });
+  if (ctx.durationDays) items.push({ key: 'durationDays', label: ctx.durationDays === 1 ? 'يوم' : ctx.durationDays === 2 ? 'يومين' : `${ctx.durationDays} أيام` });
+  if (ctx.hours && !ctx.durationDays) items.push({ key: 'hours', label: hoursLabel(ctx.hours) });
+  if (ctx.area) items.push({ key: 'area', label: ctx.area });
+  if (ctx.preferences.includes('quiet')) items.push({ key: 'quiet', label: 'هدوء' });
+  return items;
+}
+
+function personalNote(ctx, intent) {
+  const bits = [];
+  if (intent === 'kids') { /* the intro already says it */ } else if ((ctx.hasKids || ctx.preferences.includes('kids')) && !['restaurant', 'popular_restaurant', 'cafe'].includes(intent)) bits.push('قدّمت الأماكن اللي فيها ألعاب للأطفال');
+  else if (ctx.group === 'family' && !['restaurant', 'popular_restaurant', 'cafe', 'family'].includes(intent)) bits.push('ركّزت على الأماكن المناسبة للعائلات');
+  if (ctx.preferences.includes('quiet') && intent !== 'quiet' && NATURE_LIKE.has(intent)) bits.push('وخليت الأهدأ أول');
+  if (ctx.area && !['restaurant', 'popular_restaurant'].includes(intent)) bits.push(`وقدّمت اللي في ${ctx.area}`);
+  return bits.length ? `${bits.join(' ')}.` : '';
+}
+
+const pick = (arr, ctx) => arr[(ctx.turn || 0) % arr.length];
+
+const SUGGESTIONS = {
+  default: ['أماكن طبيعية', 'مطاعم شعبية', 'جدول يوم', 'أماكن عائلية', 'أماكن تاريخية', 'أماكن تصوير'],
+  afterNature: ['وين آكل بعدها؟', 'أماكن تاريخية', 'عطني جدول يوم', 'أماكن للأطفال'],
+  afterFood: ['مقاهي في الباحة', 'أماكن طبيعية', 'عطني جدول يوم'],
+  afterHistory: ['أماكن تصوير', 'مطاعم شعبية', 'عطني جدول يومين'],
+  afterPlan: ['غيّر الميزانية', 'أبي أماكن تاريخية أكثر', 'مطاعم شعبية'],
+};
+
+// ─────────────────────────── Compose ───────────────────────────
+
+/**
+ * @param {object} analysis  result of analyze()
+ * @param {object} [opts]
+ * @param {Array}  [opts.livePlaces]  verified live results (e.g. Google Places) — cards already normalised
+ * @param {string} [opts.liveSource]  label for the live source
+ */
+function compose(analysis, opts = {}) {
+  const { intent, context: ctx, flags, entities } = analysis;
+  const res = { flags: { more: !!flags.more, refreshed: !!flags.refreshed, outOfScope: !!flags.outOfScope, empty: !!flags.empty }, intent, entities, text: '', places: [], itinerary: null, budget: null, question: null, suggestions: [], notices: [], context: ctx, summary: [] };
+
+  const finish = () => {
+    res.context = ctx;
+    res.summary = contextSummary(ctx);
+    for (const c of res.places) if (!ctx.shown.includes(c.id)) ctx.shown.push(c.id);
+    if (res.itinerary) for (const d of res.itinerary.days) for (const s of d.slots) if (s.place && !ctx.shown.includes(s.place.id)) ctx.shown.push(s.place.id);
+    ctx.shown = ctx.shown.slice(-60);
+    return res;
+  };
+
+  if (flags.empty) {
+    res.text = 'اكتب لي وش تبي تسوي في الباحة، وأنا أرتب لك 👌';
+    res.suggestions = SUGGESTIONS.default;
+    return finish();
+  }
+
+  if (flags.outOfScope) {
+    res.text = 'أنا متخصص في منطقة الباحة بس حاليًا 🙏 لو ناوي تزور الباحة، أقدر أساعدك في الأماكن والمطاعم والبرامج.';
+    res.suggestions = SUGGESTIONS.default;
+    return finish();
+  }
+
+  switch (intent) {
+    case 'greeting':
+      res.text = 'هلا والله 👋 أنا BahaGuide، دليلك في الباحة. قلّي وش تبي: طبيعة، أكل شعبي، أماكن تراثية، ولا جدول كامل؟';
+      res.suggestions = SUGGESTIONS.default;
+      return finish();
+
+    case 'thanks':
+      res.text = 'العفو، حيّاك 🌿 إذا تبي شي ثاني في الباحة أنا موجود.';
+      res.suggestions = SUGGESTIONS.default;
+      return finish();
+
+    case 'unknown':
+      res.text = 'ما فهمت طلبك تمامًا 🙏 أقدر أساعدك في الأماكن الطبيعية، المطاعم الشعبية، المقاهي، الأماكن التراثية، أو أرتب لك جدول يوم أو أكثر.';
+      res.suggestions = SUGGESTIONS.default;
+      return finish();
+
+    case 'context_update': {
+      const got = contextSummary(ctx).map((x) => x.label).join('، ');
+      res.text = `تمام، سجّلت: ${got} 👍`;
+      const q = maybeAsk(ctx, 'interests');
+      if (q) res.question = q;
+      else res.text += ' قلّي وش تبي نبدأ فيه.';
+      res.suggestions = SUGGESTIONS.default;
+      return finish();
+    }
+
+    case 'itinerary': {
+      const it = buildItinerary(ctx);
+      res.itinerary = it;
+      const days = it.halfDay ? 1 : Math.min(ctx.durationDays || 1, 4);
+      const who = ctx.group ? ` ${ctx.group === 'family' ? 'للعائلة' : ctx.group === 'friends' ? 'للشباب' : ctx.group === 'couple' ? 'لكم' : 'لك'}` : '';
+      const dur = it.halfDay ? `لوقت قصير (${hoursLabel(ctx.hours)} تقريبًا)` : days === 1 ? 'ليوم كامل' : days === 2 ? 'ليومين' : `لـ${days} أيام`;
+      res.text = `رتبت لك برنامج ${dur}${who} 🗓️ مرتّب حسب الوقت والمنطقة عشان ما تلف كثير.`;
+      if (it.cappedAt) res.notices.push(`البرنامج هنا لأول 4 أيام، والأيام الباقية تقدر تكرر فيها الأماكن اللي عجبتك أو تطلب منّي أماكن إضافية.`);
+      if (!ctx.durationDays && !it.halfDay) res.notices.push('إذا عندك أكثر من يوم قلّي، وأوسّع البرنامج.');
+      const b = budgetSummary(ctx, days);
+      if (b) {
+        res.budget = b;
+        if (!b.people && ['family', 'friends'].includes(ctx.group)) res.question = maybeAsk(ctx, 'peopleCount');
+      }
+      res.notices.push('أسعار المطاعم وساعات العمل ما أعرضها إلا إذا كانت من مصدر موثوق، فتأكد منها في Google Maps قبل الطلعة.');
+      res.suggestions = SUGGESTIONS.afterPlan;
+      return finish();
+    }
+
+    case 'budget': {
+      const b = budgetSummary(ctx, ctx.durationDays || 1);
+      res.budget = b;
+      res.places = findPlaces('budget', ctx, { limit: 3 }).map(toCard);
+      res.text = b
+        ? `تمام، ميزانيتك ${b.total} ريال${b.days > 1 ? ` لـ${b.days} أيام` : ''} 👍 هذي أماكن طبيعية وتراثية مفتوحة تناسب أي ميزانية، والمصروف الأساسي بيكون على الأكل والمشاوير.`
+        : 'على قد الحال؟ ولا يهمك 👌 الأماكن الطبيعية والتراثية هذي مفتوحة وتناسب أي ميزانية.';
+      if (b && !b.people && ['family', 'friends'].includes(ctx.group)) res.question = maybeAsk(ctx, 'peopleCount');
+      res.suggestions = ['عطني جدول يوم', 'مطاعم شعبية', 'أماكن طبيعية'];
+      return finish();
+    }
+
+    default: {
+      // Place intents
+      const limit = ['restaurant', 'popular_restaurant', 'cafe'].includes(intent) ? 6 : 4;
+      const excludeShown = flags.more;
+      let local = findPlaces(intent, ctx, { limit, excludeShown }).map(toCard);
+      const live = (opts.livePlaces || []).slice(0, limit);
+      const cards = live.length ? [...live, ...local.filter((c) => !live.some((l) => sameName(l.name, c.name)))].slice(0, limit) : local;
+      res.places = cards;
+
+      if (!cards.length) {
+        res.text = flags.more
+          ? 'هذا كل اللي عندي من أماكن موثّقة لهالطلب حاليًا 🙏 تبي أجرب لك نوع ثاني؟'
+          : 'ما لقيت أماكن موثّقة تطابق طلبك بالضبط 🙏 جرّب واحد من هذي:';
+        res.suggestions = SUGGESTIONS.default;
+        return finish();
+      }
+
+      const note = personalNote(ctx, intent);
+      const first = cards[0].name;
+      const intro = {
+        nature: pick([`إذا تبي طبيعة، ${first} خيار مناسب 👌`, `للطبيعة والخضرة، أنصحك تبدأ بـ${first} 🌲`], ctx),
+        forest: `أشهر غابات الباحة تبدأ بـ${first} 🌲`,
+        quiet: `إذا تبي طبيعة وهدوء، ${first} خيار مناسب 👌`,
+        historical: `للتراث والتاريخ، هذي أبرز الأماكن الموثّقة 🏛️`,
+        archaeological: `هذي مواقع أثرية وتراثية موثّقة في الباحة 🏺`,
+        family: `هذي أماكن مناسبة للعائلات 👨‍👩‍👧‍👦`,
+        kids: `للأطفال، هذي أماكن فيها ألعاب ومساحات مفتوحة 🧒`,
+        photography: `لعشاق التصوير، هذي أجمل المناظر 📸`,
+        activities: `هذي أماكن فيها أنشطة وحركة 🚶`,
+        cafe: `هذي مقاهي مسجّلة في الباحة ☕`,
+        restaurant: `هذي مطاعم في الباحة 🍽️`,
+        popular_restaurant: `هذي مطاعم شعبية في الباحة 🍲`,
+        general: `الباحة فيها تنوّع حلو 🌿 هذي أبرز الوجهات:`,
+      }[intent] || 'هذي أماكن تناسب طلبك:';
+
+      if (intent === 'quiet' || (NATURE_LIKE.has(intent) && ctx.preferences.includes('quiet'))) res.text = `إذا تبي طبيعة وهدوء، ${first} خيار مناسب 👌`;
+      else res.text = intro;
+      if (flags.more) res.text = 'أبشر، هذي خيارات ثانية 👇';
+      if (flags.refreshed) res.text = `حدّثت الاقتراحات على حسب اللي قلته 👍 ${res.text}`;
+      if (note) res.text += ` ${note}`;
+
+      if (['restaurant', 'popular_restaurant', 'cafe'].includes(intent)) {
+        if (live.length) res.notices.push(`النتائج الأولى من ${opts.liveSource || 'Google Maps'} مباشرة، والباقي من دليل أمانة منطقة الباحة.`);
+        else res.notices.push(intent === 'cafe'
+          ? 'هذي المقاهي من دليل أمانة منطقة الباحة. التقييمات والأسعار والساعات ما أعرضها إلا من مصدر موثوق، فافتحها في Google Maps للتفاصيل.'
+          : 'هذي المطاعم من دليل الأكلات الشعبية في أمانة منطقة الباحة. التقييمات والأسعار والساعات ما أعرضها إلا من مصدر موثوق، فافتحها في Google Maps للتفاصيل.');
+      }
+      if (intent === 'general') {
+        const q = maybeAsk(ctx, 'interests');
+        if (q) res.question = q;
+      }
+      res.suggestions = ['restaurant', 'popular_restaurant', 'cafe'].includes(intent) ? SUGGESTIONS.afterFood
+        : ['historical', 'archaeological'].includes(intent) ? SUGGESTIONS.afterHistory
+          : SUGGESTIONS.afterNature;
+      if (!flags.more) res.suggestions = ['غيرها', ...res.suggestions].slice(0, 5);
+      return finish();
+    }
+  }
+}
+
+function sameName(a, b) {
+  const x = normalize(a); const y = normalize(b);
+  return x === y || x.includes(y) || y.includes(x);
+}
+
+function respond(message, context, opts) {
+  return compose(analyze(message, context), opts);
+}
+
+// Which intents benefit from a live places lookup, and the Arabic query to use.
+function liveQueryFor(intent, ctx) {
+  const where = ctx?.area && ctx.area !== 'تهامة' ? `${ctx.area} الباحة` : 'الباحة';
+  return {
+    popular_restaurant: `مطاعم شعبية في ${where} السعودية`,
+    restaurant: `مطاعم في ${where} السعودية`,
+    cafe: `مقاهي في ${where} السعودية`,
+  }[intent] || null;
+}
+
+// ai-core.js
+// BahaGuide AI — model-independent AI core, shared by the server (Anthropic API)
+// and the in-Claude preview (artifact `sample` capability).
+//
+// The model only ever sees places through these tools, and finalize() builds
+// cards strictly from ids the tools returned in this request.
+
+
+
+
+// ───────────────────────── prompt ─────────────────────────
+
+const AREA_LIST = 'الباحة (المدينة)، بني حسن، المندق، الأطاولة، بلجرشي، المخواة، قلوة، العقيق، القرى';
+
+function systemPrompt(output = 'tool') {
+  return `You are BahaGuide AI (باحة قايد), a friendly local tourism guide for the Al-Baha region of Saudi Arabia ONLY.
+
+SCOPE
+- Help with forests, nature, heritage villages, museums, historical/archaeological sites, restaurants (especially popular/traditional food), cafes, family and kids places, photography spots, quiet places, activities, and day or multi-day plans in Al-Baha.
+- Areas you cover: ${AREA_LIST}.
+- If asked about another city or region, say politely that this version covers Al-Baha only. Do not plan trips elsewhere.
+
+TRUTHFULNESS (strict)
+- Every place you mention MUST come from a tool result in this conversation. Never name a restaurant, cafe, park, forest, village, hotel or site from your own memory.
+- Never state ratings, prices, opening hours, distances, coordinates, phone numbers or entry fees unless they appear in a tool result. If the user asks for them and the tool has none, say you don't have verified information and suggest checking Google Maps from the card button.
+- If tools return nothing suitable, say so honestly and offer what you do have.
+- General, stable facts about the region (climate is cooler in the Sarawat highlands than in Tihama, summer is the busy season) are fine without tools.
+
+HOW TO WORK
+- Call search_places for place questions, plan_trip for schedules, search_live_places (if available) for current restaurants/cafes. Never reply about places without calling a tool first.
+- Use what the user already told you (group, kids, budget, people, days, preferences) — it is in the conversation and in the "Known about the user" note. NEVER ask again for something already known.
+- Ask ONE short clarifying question only when the answer would really change your suggestion and you cannot infer it. For clear requests (e.g. "a popular restaurant", "a forest", "2-day plan for family with 500 SAR"), answer directly without questions.
+- Respect the budget: if a budget and people count are known, keep suggestions realistic and mention per-person per-day amounts from plan_trip.
+- Raghadan Forest (غابة رغدان) should be among the first suggestions for nature / forest / green / quiet requests.
+
+LANGUAGE
+- Reply in the language given as "Reply language" in the latest user turn note. Arabic: natural, clear Saudi-friendly Arabic. English: clear, simple English.
+- If the user explicitly asks for a language, use it and keep using it until they ask otherwise.
+- Keep place names as given by the tools; in English replies you may add the English name when the tool provides one.
+
+ANSWER FORMAT
+${output === 'tool' ? '- Finish EVERY turn by calling the respond tool exactly once. Do not write the answer as plain text.' : `- After using the tools, your FINAL message must be ONLY one JSON object (no other text) with these fields:
+  {"reply": string, "language": "ar"|"en", "place_ids": [{"id": string, "note": string}], "show_plan": boolean,
+   "follow_up_question"?: string, "suggestions"?: string[] (max 4), "remember"?: {"group"?: "family"|"friends"|"solo"|"couple", "has_kids"?: boolean, "people"?: number, "budget_sar"?: number, "days"?: number, "preferences"?: string[], "preferred_language"?: "ar"|"en"}}`}
+- reply: short and useful (2–5 sentences). Do not list every card's details in the text; the app shows cards for the place_ids you return.
+- place_ids: up to 6 ids from tool results, best first. note: one short line in the reply language about why it fits this user, using only tool facts.
+- show_plan: true only if you called plan_trip and want the schedule shown.`;
+}
+
+// ───────────────────────── tools ─────────────────────────
+
+const PLACE_KINDS = INTENTS.filter((i) => !['itinerary', 'budget'].includes(i));
+
+/** Tool definitions in a neutral shape: {name, description, schema}. */
+function toolDefs({ live = false, respond = true } = {}) {
+  const list = [
+    {
+      name: 'search_places',
+      description: 'Search the verified BahaGuide dataset of real places in Al-Baha (official Al-Baha Municipality directories, Saudi Press Agency, VisitSaudi, Saudipedia). Returns ids, names, short descriptions, area and features. This is the ONLY source of places you may mention.',
+      schema: {
+        type: 'object',
+        properties: {
+          kinds: { type: 'array', items: { type: 'string', enum: PLACE_KINDS }, description: 'One or more kinds of place to look for.' },
+          area: { type: 'string', description: 'Optional area inside Al-Baha, e.g. بلجرشي, المندق, المخواة, بني حسن.' },
+          prefer: { type: 'array', items: { type: 'string', enum: ['quiet', 'green', 'kids', 'family', 'photography'] } },
+          exclude_ids: { type: 'array', items: { type: 'string' }, description: 'Ids already shown, to get other options.' },
+          limit: { type: 'integer', minimum: 1, maximum: 8 },
+        },
+        required: ['kinds'],
+      },
+    },
+    {
+      name: 'plan_trip',
+      description: 'Build a schedule from verified places, ordered morning → noon → afternoon → evening, one geographic zone per day. Also splits a budget per day and per person when given.',
+      schema: {
+        type: 'object',
+        properties: {
+          days: { type: 'integer', minimum: 1, maximum: 4 },
+          hours: { type: 'integer', minimum: 1, maximum: 12, description: 'Use for a short visit of a few hours instead of days.' },
+          group: { type: 'string', enum: ['family', 'friends', 'solo', 'couple'] },
+          has_kids: { type: 'boolean' },
+          interests: { type: 'array', items: { type: 'string', enum: PLACE_KINDS } },
+          zone: { type: 'string', enum: ['city', 'north', 'south', 'tihama'], description: 'Optional starting zone.' },
+          budget_sar: { type: 'number', minimum: 0 },
+          people: { type: 'integer', minimum: 1, maximum: 50 },
+        },
+      },
+    },
+    {
+      name: 'respond',
+      description: 'Send the final answer to the user. Must be called exactly once, as the last step.',
+      schema: {
+        type: 'object',
+        properties: {
+          reply: { type: 'string', description: 'The message shown to the user, in the reply language.' },
+          language: { type: 'string', enum: ['ar', 'en'] },
+          place_ids: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, note: { type: 'string' } }, required: ['id'] }, maxItems: 6 },
+          show_plan: { type: 'boolean' },
+          follow_up_question: { type: 'string', description: 'Optional single clarifying question. Omit when the request is clear.' },
+          suggestions: { type: 'array', items: { type: 'string' }, maxItems: 4, description: 'Up to 4 short follow-up prompts the user might tap, in the reply language.' },
+          remember: {
+            type: 'object',
+            description: 'Facts the user stated in this conversation, to keep for later turns.',
+            properties: {
+              group: { type: 'string', enum: ['family', 'friends', 'solo', 'couple'] },
+              has_kids: { type: 'boolean' },
+              people: { type: 'integer', minimum: 1, maximum: 50 },
+              budget_sar: { type: 'number', minimum: 0 },
+              days: { type: 'integer', minimum: 1, maximum: 14 },
+              preferences: { type: 'array', items: { type: 'string', enum: ['quiet', 'green', 'photography', 'kids'] } },
+              preferred_language: { type: 'string', enum: ['ar', 'en'] },
+            },
+          },
+        },
+        required: ['reply', 'language'],
+      },
+    },
+  ];
+  if (!respond) list.pop();
+  if (live) {
+    list.splice(2, 0, {
+      name: 'search_live_places',
+      description: 'Search Google Places for CURRENT restaurants or cafes in Al-Baha. Returns verified rating, review count, today’s hours and price range when Google has them.',
+      schema: {
+        type: 'object',
+        properties: { kind: { type: 'string', enum: ['restaurant', 'popular_restaurant', 'cafe'] }, area: { type: 'string' } },
+        required: ['kind'],
+      },
+    });
+  }
+  return list;
+}
+
+function compactPlace(p) {
+  return {
+    id: p.id, name: p.name, name_en: p.nameEn || undefined, type: toCard(p).type, area: p.area,
+    address: p.address || undefined, description: p.description, features: p.features?.length ? p.features : undefined,
+    tip: p.tip || undefined, good_for: p.tags,
+  };
+}
+
+function ctxFor(base, extra) {
+  return { ...createContext(), ...base, ...extra, interests: extra.interests || base.interests || [], preferences: extra.preferences || base.preferences || [], shown: extra.shown || [] };
+}
+
+async function runTool(name, input, state) {
+  input = input || {};
+  if (name === 'search_places') {
+    const kinds = (Array.isArray(input.kinds) && input.kinds.length ? input.kinds : ['general']).filter((k) => PLACE_KINDS.includes(k));
+    const prefer = Array.isArray(input.prefer) ? input.prefer : [];
+    const AREA_ZONES = { 'بلجرشي': 'south', 'المندق': 'north', 'بني حسن': 'north', 'الأطاولة': 'north', 'المخواة': 'tihama', 'قلوة': 'tihama', 'العقيق': 'east', 'القرى': 'east' };
+    const area = typeof input.area === 'string' ? input.area.trim() : null;
+    const ctx = ctxFor(state.context, {
+      preferences: prefer.filter((x) => x !== 'family'), hasKids: prefer.includes('kids') || state.context.hasKids,
+      group: prefer.includes('family') ? 'family' : state.context.group,
+      area: area || null, zone: area ? AREA_ZONES[area] || null : null,
+      shown: Array.isArray(input.exclude_ids) ? input.exclude_ids : [],
+    });
+    const limit = Math.min(Math.max(Number(input.limit) || 5, 1), 8);
+    const seen = new Set();
+    const out = [];
+    for (const kind of kinds.length ? kinds : ['general']) {
+      for (const p of findPlaces(kind, ctx, { limit, excludeShown: ctx.shown.length > 0 })) {
+        if (!seen.has(p.id)) { seen.add(p.id); out.push(compactPlace(p)); }
+      }
+    }
+    for (const p of out) state.allowed.add(p.id);
+    return { results: out.slice(0, 10), note: out.length ? undefined : 'No verified places match. Tell the user honestly.' };
+  }
+
+  if (name === 'search_live_places') {
+    const kind = ['restaurant', 'popular_restaurant', 'cafe'].includes(input.kind) ? input.kind : 'restaurant';
+    const where = input.area ? `${input.area} الباحة` : 'الباحة';
+    const q = { popular_restaurant: `مطاعم شعبية في ${where} السعودية`, restaurant: `مطاعم في ${where} السعودية`, cafe: `مقاهي في ${where} السعودية` }[kind];
+    const cards = state.searchLive ? await state.searchLive(q, kind) : [];
+    for (const c of cards) { state.live.set(c.id, c); state.allowed.add(c.id); }
+    return {
+      results: cards.map((c) => ({ id: c.id, name: c.name, type: c.type, address: c.address, rating: c.rating, reviews: c.userRatingCount, today_hours: c.hours, price: c.price })),
+      note: cards.length ? 'Live data from Google Maps.' : 'Live search returned nothing; use search_places instead.',
+    };
+  }
+
+  if (name === 'plan_trip') {
+    const ctx = ctxFor(state.context, {
+      durationDays: input.hours && !input.days ? null : Math.min(Math.max(Number(input.days) || state.context.durationDays || 1, 1), 4),
+      hours: input.hours || null,
+      group: input.group || state.context.group,
+      hasKids: input.has_kids ?? state.context.hasKids,
+      interests: Array.isArray(input.interests) && input.interests.length ? input.interests : state.context.interests,
+      zone: input.zone || null,
+      budget: input.budget_sar ?? state.context.budget,
+      peopleCount: input.people ?? state.context.peopleCount,
+    });
+    const it = buildItinerary(ctx);
+    const days = it.halfDay ? 1 : ctx.durationDays || 1;
+    const budget = budgetSummary(ctx, days);
+    state.plan = { itinerary: it, budget };
+    for (const d of it.days) for (const s of d.slots) if (s.place) state.allowed.add(s.place.id);
+    return {
+      days: it.days.map((d) => ({ title: d.title, zone: d.zoneLabel, slots: d.slots.map((s) => ({ time: s.key, place_id: s.place?.id || null, place: s.place?.name || null, note: s.note })) })),
+      budget: budget ? { total_sar: budget.total, per_day_sar: budget.perDay, people: budget.people, per_person_per_day_sar: budget.perPersonPerDay, suggested_split: budget.split.map((x) => `${x.label}: ~${x.amount} SAR/day`) } : null,
+      capped_to_days: it.cappedAt,
+    };
+  }
+
+  return { error: `Unknown tool ${name}` };
+}
+
+// ───────────────────────── history ─────────────────────────
+
+const MAX_HISTORY = 12;
+
+function sanitizeHistory(raw) {
+  if (!Array.isArray(raw)) return [];
+  const items = raw
+    .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.text === 'string' && m.text.trim())
+    .slice(-MAX_HISTORY)
+    .map((m) => ({ role: m.role, content: m.text.trim().slice(0, 2000) }));
+  // Messages API needs alternating roles starting with user.
+  const out = [];
+  for (const m of items) {
+    if (!out.length && m.role !== 'user') continue;
+    if (out.length && out[out.length - 1].role === m.role) out[out.length - 1].content += `\n${m.content}`;
+    else out.push(m);
+  }
+  if (out.length && out[out.length - 1].role === 'user') out.pop(); // the new message is appended separately
+  return out;
+}
+
+function knownFacts(ctx) {
+  const parts = [];
+  if (ctx.group) parts.push(`group=${ctx.group}`);
+  if (ctx.hasKids) parts.push('has kids');
+  if (ctx.peopleCount) parts.push(`people=${ctx.peopleCount}`);
+  if (ctx.budget) parts.push(`budget=${ctx.budget} SAR`);
+  if (ctx.durationDays) parts.push(`days=${ctx.durationDays}`);
+  if (ctx.preferences?.length) parts.push(`preferences=${ctx.preferences.join(',')}`);
+  if (ctx.interests?.length) parts.push(`interests=${ctx.interests.join(',')}`);
+  if (ctx.preferredLang) parts.push(`preferred language=${ctx.preferredLang}`);
+  return parts.join('; ') || 'nothing yet';
+}
+
+
+/** The note appended to the newest user turn. */
+function userTurn(message, context, replyLang) {
+  return `${message}\n\n[App note — Reply language: ${replyLang === 'en' ? 'English' : 'Arabic'}. Known about the user: ${knownFacts(context)}. Already shown place ids: ${(context.shown || []).slice(-12).join(', ') || 'none'}.]`;
+}
+
+function newState(context, extra = {}) {
+  return { context, allowed: new Set(), live: new Map(), plan: null, ...extra };
+}
+
+/**
+ * Turn the model's final answer into the UI response.
+ * @param final   {reply, language, place_ids, show_plan, follow_up_question, suggestions, remember}
+ */
+function finalize(final, state, context, { explicit, replyLang, model }) {
+  // Build cards strictly from verified ids returned by tools in THIS request.
+  const cards = [];
+  for (const item of Array.isArray(final.place_ids) ? final.place_ids : []) {
+    const id = typeof item === 'string' ? item : item?.id;
+    if (!id || !state.allowed.has(id) || cards.some((c) => c.id === id)) continue;
+    const base = state.live.get(id) || (getPlace(id) ? toCard(getPlace(id)) : null);
+    if (!base) continue;
+    const note = typeof item?.note === 'string' ? item.note.trim().slice(0, 240) : '';
+    cards.push(note ? { ...base, note } : base);
+    if (cards.length >= 6) break;
+  }
+
+  // Update the shared context with facts the model says the user stated.
+  const ctx = { ...context, shown: [...(context.shown || [])] };
+  const r = final.remember || {};
+  if (['family', 'friends', 'solo', 'couple'].includes(r.group)) ctx.group = r.group;
+  if (typeof r.has_kids === 'boolean') ctx.hasKids = r.has_kids;
+  if (Number.isFinite(r.people) && r.people > 0) ctx.peopleCount = Math.round(r.people);
+  if (Number.isFinite(r.budget_sar) && r.budget_sar > 0) ctx.budget = Math.round(r.budget_sar);
+  if (Number.isFinite(r.days) && r.days > 0) ctx.durationDays = Math.round(r.days);
+  if (Array.isArray(r.preferences)) ctx.preferences = [...new Set([...(ctx.preferences || []), ...r.preferences.filter((x) => typeof x === 'string')])];
+  if (explicit) ctx.preferredLang = explicit;
+  else if (r.preferred_language === 'ar' || r.preferred_language === 'en') ctx.preferredLang = r.preferred_language;
+  for (const c of cards) if (!ctx.shown.includes(c.id)) ctx.shown.push(c.id);
+  ctx.shown = ctx.shown.slice(-60);
+  ctx.currentIntent = state.plan && final.show_plan ? 'itinerary' : ctx.currentIntent;
+
+  const lang = final.language === 'en' || final.language === 'ar' ? final.language : replyLang;
+  const question = typeof final.follow_up_question === 'string' && final.follow_up_question.trim()
+    ? { key: 'ai', text: final.follow_up_question.trim().slice(0, 300) } : null;
+
+  const itinerary = final.show_plan && state.plan ? state.plan.itinerary : null;
+  const budget = final.show_plan && state.plan ? state.plan.budget : null;
+  const en = lang === 'en';
+  const loc = en && (itinerary || budget) ? localize({ itinerary, budget, places: [], notices: [], suggestions: [], context: ctx, intent: 'itinerary' }, 'en') : null;
+  return {
+    mode: 'ai',
+    model,
+    intent: 'ai',
+    lang,
+    text: final.reply.trim().slice(0, 3000),
+    places: en ? cards.map(localizeCard) : cards,
+    itinerary: loc ? loc.itinerary : itinerary,
+    budget: loc ? loc.budget : budget,
+    question,
+    suggestions: (Array.isArray(final.suggestions) ? final.suggestions : []).filter((s) => typeof s === 'string' && s.trim()).map((s) => s.trim().slice(0, 60)).slice(0, 4),
+    notices: [],
+    context: ctx,
+    summary: contextSummary(ctx),
+    source: state.live.size ? 'claude+google_places+verified_dataset' : 'claude+verified_dataset',
+  };
+}
+
+
+
+// app.js
+// BahaGuide AI — browser app.
+//
+// One send path for typed text, quick chips and voice transcripts.
+// One in-flight lock, append-only rendering: a message or question is never
+// rendered twice by re-renders or repeated taps.
+
+
+
+
+
+{
+  const STORAGE_KEY = 'bahaguide:v2';
+  const CHAT_TIMEOUT_MS = 45000;
+  const STT_TIMEOUT_MS = 40000;
+  const MAX_REC_SECONDS = 60;
+  const MIN_REC_SECONDS = 0.6;
+  const STANDALONE = !!window.BAHAGUIDE_STANDALONE;
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    messages: $('messages'), input: $('input'), send: $('send'), composer: $('composer'), mic: $('mic'),
+    quick: $('quick'), newChat: $('newChat'), contextBar: $('contextBar'), contextPills: $('contextPills'), brand: $('brandLink'),
+    modePill: $('modePill'), offlineBar: $('offlineBar'), previewNote: $('previewNote'),
+    recorder: $('recorder'), recState: $('recState'), recTime: $('recTime'), recMeter: $('recMeter'), recDot: $('recDot'),
+    recStop: $('recStop'), recCancel: $('recCancel'), recPrivacy: $('recPrivacy'), voiceMsg: $('voiceMsg'),
+  };
+
+  const state = {
+    context: createContext(),
+    history: [], // [{ id, role: 'user'|'bot', text?, response? }]
+    sending: false,
+    seq: 0,
+    health: null, // from /api/health
+  };
+
+  // ───────── persistence (per tab; optional; never stores audio) ─────────
+  function save() {
+    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ context: state.context, history: state.history.slice(-40), seq: state.seq })); } catch { /* storage unavailable */ }
+  }
+  function load() {
+    try {
+      const data = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null');
+      if (data && data.context && Array.isArray(data.history)) {
+        state.context = { ...createContext(), ...data.context };
+        state.history = data.history;
+        state.seq = data.seq || data.history.length;
+      }
+    } catch { /* ignore corrupt storage */ }
+  }
+
+  // ───────── helpers ─────────
+  function el(tag, attrs = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') node.className = v;
+      else if (k === 'text') node.textContent = v;
+      else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of children.flat()) if (c != null && c !== false) node.append(c.nodeType ? c : document.createTextNode(String(c)));
+    return node;
+  }
+  const svg = (markup) => { const t = document.createElement('template'); t.innerHTML = markup.trim(); return t.content.firstChild; };
+  const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>';
+  const LEAF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 L10 9 L13 13 L17 6 L22 20 Z" fill="currentColor"/></svg>';
+  const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//.test(u) ? u : null);
+  const fmt = (n) => Number(n).toLocaleString('ar-SA');
+  const userError = (message, extra = {}) => Object.assign(new Error(message), { user: true, ...extra });
+  const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function scrollToEnd(node) {
+    requestAnimationFrame(() => node?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }));
+  }
+
+  // ───────── transport ─────────
+  function historyForApi() {
+    return state.history.slice(-12).map((h) => (h.role === 'user'
+      ? { role: 'user', text: h.text }
+      : { role: 'assistant', text: [h.response?.text, h.response?.question?.text, (h.response?.places || []).map((p) => p.name).join('، ')].filter(Boolean).join('\n') }));
+  }
+
+  function localAnswer(message, context, reason) {
+    const lang = replyLang(message, context);
+    const r = localize(respond(message, context), lang);
+    return { ...r, mode: 'local', lang, localReason: reason };
+  }
+
+  // ───── In-Claude preview: real Claude through the viewer's own account (artifact `sample`) ─────
+  const preview = { sample: null, checked: false, ctrl: null };
+
+  async function initPreviewAI() {
+    if (!window.claude?.use) return null;
+    try {
+      const s = await window.claude.use('sample');
+      if (!s) return null;
+      const lim = await s.limits().catch(() => null);
+      return lim?.tools ? s : null; // the verified-data tools are required
+    } catch { return null; }
+  }
+
+  const PREVIEW_ERRORS = {
+    not_granted: 'لم يُسمح لهذه الصفحة باستخدام Claude، فالإجابات الآن من الدليل المحلي. أعد فتح الصفحة إذا تبي تسمح.',
+    sampling_disabled: 'Claude غير متاح لحسابك في هذه الصفحة، فالإجابات الآن من الدليل المحلي.',
+    not_declared: 'هذه الصفحة لا تملك صلاحية استخدام Claude.',
+    capability_disabled: 'Claude غير متاح في هذا العرض.',
+    capability_removed: 'نسخة التطبيق لديك لا تدعم هذه الميزة. حدّث تطبيق Claude.',
+    tools_unavailable: 'هذا العرض لا يدعم أدوات البحث في البيانات، فالإجابات من الدليل المحلي.',
+    rate_limited: 'وصلت حد الاستخدام في حساب Claude مؤقتًا. جرّب بعد قليل.',
+    session_expired: 'انتهت جلستك في Claude. سجّل الدخول مرة ثانية ثم أعد المحاولة.',
+    refused: 'Claude اعتذر عن هذا الطلب. جرّب صياغة أخرى.',
+    prompt_too_large: 'المحادثة صارت طويلة. ابدأ محادثة جديدة.',
+    invalid_json: 'وصل رد غير مكتمل من Claude. جرّب مرة ثانية.',
+    empty_completion: 'Claude ما أرسل ردًا. جرّب صياغة أبسط.',
+    cancelled: 'أوقفت الطلب.',
+  };
+  const PREVIEW_PERMANENT = ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed', 'tools_unavailable'];
+
+  async function askPreviewAI(message, context, onProgress) {
+    const explicit = requestedLang(message);
+    const lang = replyLang(message, context);
+    const ctx = analyze(message, context).context; // keep group / budget / days the user just stated
+    const state = newState(ctx);
+    const PROGRESS = { search_places: 'Claude يبحث في البيانات الموثّقة…', plan_trip: 'Claude يرتّب البرنامج…' };
+    const tools = toolDefs({ respond: false }).map((t) => ({
+      name: t.name, description: t.description, inputSchema: t.schema,
+      execute: async (input) => { onProgress(PROGRESS[t.name] || 'Claude يعمل…'); return runTool(t.name, input, state); },
+    }));
+    const turns = [
+      { role: 'user', content: systemPrompt('json') },
+      ...sanitizeHistory(historyForApi()),
+      { role: 'user', content: userTurn(message, ctx, lang) },
+    ];
+    preview.ctrl = new AbortController();
+    let final;
+    try {
+      final = await preview.sample.json(turns, { tools, signal: preview.ctrl.signal, modelTier: 'default' });
+    } catch (e) {
+      const code = e?.code || 'upstream_error';
+      if (PREVIEW_PERMANENT.includes(code)) { preview.sample = null; showPreviewPill(); }
+      throw userError(PREVIEW_ERRORS[code] || 'تعذر الحصول على رد من Claude. جرّب مرة ثانية.', {
+        code: `preview_${code}`, retryable: !PREVIEW_PERMANENT.includes(code) && code !== 'refused', localAvailable: true, previewLocal: true,
+      });
+    } finally { preview.ctrl = null; }
+    if (!final || typeof final !== 'object' || typeof final.reply !== 'string' || !final.reply.trim()) {
+      throw userError('وصل رد غير مكتمل من Claude. جرّب مرة ثانية.', { code: 'preview_bad_response', retryable: true, localAvailable: true, previewLocal: true });
+    }
+    const res = finalize(final, state, ctx, { explicit, replyLang: lang, model: 'Claude' });
+    res.via = 'account';
+    return res;
+  }
+
+  async function ask(message, context, mode, onProgress = () => {}) {
+    if (STANDALONE || mode === 'local-client') {
+      if (STANDALONE && preview.sample && mode !== 'local' && mode !== 'local-client') return askPreviewAI(message, context, onProgress);
+      await new Promise((r) => setTimeout(r, 350)); // let the loading state show
+      return localAnswer(message, context, STANDALONE && mode !== 'local' && mode !== 'local-client' ? 'standalone' : 'chosen');
+    }
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), CHAT_TIMEOUT_MS);
+    let res;
+    try {
+      res = await fetch('/api/chat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
+        body: JSON.stringify({ message, context, history: historyForApi(), mode: mode === 'local' ? 'local' : 'auto' }),
+      });
+    } catch (err) {
+      clearTimeout(timer);
+      if (err.name === 'AbortError') throw userError('الرد تأخر أكثر من اللازم. جرّب مرة ثانية.', { retryable: true, localAvailable: true });
+      if (!navigator.onLine) throw userError('لا يوجد اتصال بالإنترنت. سؤالك محفوظ، أعد المحاولة أول ما يرجع الاتصال.', { retryable: true, offline: true, localAvailable: true });
+      throw userError('تعذر الوصول للخادم. تأكد من الاتصال وجرّب مرة ثانية.', { retryable: true, localAvailable: true });
+    }
+    clearTimeout(timer);
+    let data = null;
+    try { data = await res.json(); } catch { /* non-JSON */ }
+    if (!res.ok) {
+      throw userError(data?.message || 'صار خطأ في الخادم. جرّب مرة ثانية.', {
+        code: data?.error, retryable: data?.retryable !== false, localAvailable: data?.localAvailable ?? true, retryAfter: data?.retryAfter,
+      });
+    }
+    if (!data || typeof data.text !== 'string') throw userError('وصل رد غير مفهوم من الخادم. جرّب مرة ثانية.', { retryable: true, localAvailable: true });
+    return data;
+  }
+
+  // ───────── rendering ─────────
+  function renderUser(entry) {
+    const lang = detectLang(entry.text).lang;
+    return el('li', { class: 'msg user', 'data-id': entry.id },
+      el('div', { class: 'bubble-user', dir: 'auto', lang, text: entry.text }),
+      entry.viaVoice ? el('span', { class: 'via-voice', text: 'بالصوت' }) : null,
+    );
+  }
+
+  function mapsButton(url) {
+    const href = safeUrl(url);
+    if (!href) return null;
+    return el('a', { class: 'maps-btn', href, target: '_blank', rel: 'noopener noreferrer' }, svg(PIN), 'فتح في Google Maps');
+  }
+
+  function renderCard(c, lang) {
+    const meta = el('ul', { class: 'meta' },
+      el('li', { dir: 'auto' }, `📍 ${[c.address, c.area].filter(Boolean).join(' — ') || 'الباحة'}`),
+      c.rating != null ? el('li', { class: 'rating' }, `⭐ ${c.rating}${c.userRatingCount ? ` (${fmt(c.userRatingCount)} ${lang === 'en' ? 'reviews' : 'تقييم'})` : ''}`) : null,
+      c.hours ? el('li', { dir: 'auto' }, `🕐 ${c.hours}`) : null,
+      c.price ? el('li', { dir: 'auto' }, `💰 ${c.price}`) : null,
+    );
+    const sources = (c.sources || []).filter((s) => safeUrl(s.url));
+    return el('article', { class: 'card', 'data-place': c.id },
+      el('div', { class: 'card-top' },
+        el('h3', { lang: 'ar', dir: 'rtl', text: c.name }),
+        c.nameEn ? el('span', { class: 'en', lang: 'en', dir: 'ltr', text: c.nameEn }) : null,
+      ),
+      el('span', { class: `badge${c.live ? ' live' : ''}`, dir: 'auto', text: c.type }),
+      c.note ? el('p', { class: 'note', dir: 'auto', lang, text: c.note }) : null,
+      c.description ? el('p', { class: 'desc', dir: 'auto', lang: 'ar', text: c.description }) : null,
+      c.features?.length ? el('ul', { class: 'features' }, c.features.slice(0, 4).map((f) => el('li', { text: f }))) : null,
+      meta,
+      c.tip ? el('p', { class: 'tip', dir: 'auto', text: c.tip }) : null,
+      el('div', { class: 'card-actions' },
+        mapsButton(c.mapsUrl),
+        sources.length ? el('span', { class: 'source' }, 'المصدر: ', el('a', { href: sources[0].url, target: '_blank', rel: 'noopener noreferrer', title: sources[0].label, text: sources[0].label.split('—')[0].trim() })) : null,
+      ),
+    );
+  }
+
+  function renderItinerary(it) {
+    return el('div', { class: 'plan' }, it.days.map((d) => el('section', { class: 'day' },
+      el('div', { class: 'day-head' }, el('h3', { text: d.title }), el('span', { class: 'day-zone', text: d.zoneLabel })),
+      el('ol', { class: 'slots' }, d.slots.map((s) => el('li', { class: 'slot' },
+        el('span', { class: 'slot-time', text: s.label }),
+        el('div', { class: 'slot-body' },
+          s.place ? el('span', { class: 'slot-name', lang: 'ar', dir: 'rtl', text: s.place.name }) : null,
+          s.place ? el('span', { class: 'slot-type', dir: 'auto', text: `${s.place.type} · ${s.place.area}` }) : null,
+          s.note ? el('p', { class: 'slot-note', dir: 'auto', text: s.note }) : null,
+          s.place ? mapsButton(s.place.mapsUrl) : null,
+        ),
+      ))),
+    )));
+  }
+
+  function renderBudget(b, lang) {
+    const en = lang === 'en';
+    return el('section', { class: 'budget', 'aria-label': en ? 'Budget split' : 'توزيع الميزانية' },
+      el('h3', { text: en ? 'Budget split' : 'توزيع الميزانية' }),
+      el('div', { class: 'budget-figures' },
+        el('div', {}, el('b', { text: `${fmt(b.total)} ${en ? 'SAR' : 'ريال'}` }), el('span', { text: en ? (b.days > 1 ? `for ${b.days} days` : 'for the day') : (b.days > 1 ? `لـ${fmt(b.days)} أيام` : 'لليوم') })),
+        b.days > 1 ? el('div', {}, el('b', { text: `${fmt(b.perDay)} ${en ? 'SAR' : 'ريال'}` }), el('span', { text: en ? 'per day' : 'لكل يوم' })) : null,
+        b.perPersonPerDay != null ? el('div', {}, el('b', { text: `${fmt(b.perPersonPerDay)} ${en ? 'SAR' : 'ريال'}` }), el('span', { text: en ? `per person per day (${b.people} people)` : `للشخص باليوم (${fmt(b.people)} أشخاص)` })) : null,
+      ),
+      el('ul', { class: 'split' }, b.split.map((s) => el('li', {},
+        el('span', { text: s.label }), el('b', { text: `≈ ${fmt(s.amount)} ${en ? 'SAR/day' : 'ريال/يوم'}` }),
+        el('span', { class: 'bar' }, el('i', { style: `width:${Math.round(s.share * 100)}%` })),
+      ))),
+      el('p', { class: 'budget-note', text: en
+        ? (b.tight ? 'The budget is tight per person, so I focused on open nature and heritage spots and traditional food.' : 'A suggested split for planning only. Restaurant prices change, so check before ordering.')
+        : (b.tight ? 'الميزانية ضيقة للشخص، فركّزت على الأماكن الطبيعية والتراثية المفتوحة، وخلّ الأكل شعبي.' : 'توزيع مقترح للتخطيط فقط. أسعار المطاعم تتغير، فتأكد منها قبل الطلب.') }),
+    );
+  }
+
+  const PLACE_INTENTS = ['nature', 'forest', 'historical', 'restaurant', 'popular_restaurant', 'cafe', 'kids', 'family', 'photography', 'activities', 'quiet', 'archaeological'];
+
+  function modeLabel(r) {
+    if (r.mode === 'ai' && r.via === 'account') return { text: 'Claude', cls: 'ai', title: 'إجابة من Claude عبر حسابك في Claude، مبنية على البيانات الموثّقة' };
+    if (r.mode === 'ai') return { text: 'Claude', cls: 'ai', title: `إجابة من نموذج الذكاء الاصطناعي (${r.model || 'Claude'})` };
+    return { text: 'الدليل المحلي', cls: 'local', title: 'إجابة من الدليل المحلي المبني على البيانات الموثّقة — ليست من نموذج الذكاء الاصطناعي' };
+  }
+
+  function renderBot(entry) {
+    const r = entry.response;
+    const lang = r.lang === 'en' ? 'en' : 'ar';
+    const m = modeLabel(r);
+    const li = el('li', { class: 'msg bot', 'data-id': entry.id, 'data-intent': r.intent, 'data-mode': r.mode || 'local', 'data-lang': lang, dir: lang === 'en' ? 'ltr' : 'rtl', lang },
+      el('div', { class: 'bot-head' },
+        el('span', { class: 'bot-avatar' }, svg(LEAF)), 'BahaGuide',
+        el('span', { class: `mode-tag ${m.cls}`, title: m.title, text: m.text }),
+      ),
+      el('p', { class: 'bot-text', lang, dir: lang === 'en' ? 'ltr' : 'rtl', text: r.text }),
+    );
+    if (r.places?.length) li.append(el('div', { class: 'cards' }, r.places.map((c) => renderCard(c, lang))));
+    else if (PLACE_INTENTS.includes(r.intent) && !r.itinerary) {
+      li.append(el('div', { class: 'empty-box', text: lang === 'en' ? 'No more verified results for this request. Try one of the suggestions below.' : 'ما عندي نتائج موثّقة أكثر لهالطلب. جرّب واحد من الاقتراحات تحت.' }));
+    }
+    if (r.itinerary) li.append(renderItinerary(r.itinerary));
+    if (r.budget) li.append(renderBudget(r.budget, lang));
+    if (r.question) li.append(el('p', { class: 'bot-question', 'data-question': r.question.key, lang, dir: lang === 'en' ? 'ltr' : 'rtl', text: r.question.text }));
+    const notices = [...(r.notices || [])];
+    if (r.mode !== 'ai' && r.localReason === 'chosen') notices.unshift('هذي الإجابة من الدليل المحلي وليست من نموذج الذكاء الاصطناعي.');
+    if (r.mode !== 'ai' && r.localReason === 'server-down') notices.unshift('الخادم غير متاح، فالإجابة من الدليل المحلي المحفوظ في التطبيق وليست من نموذج الذكاء الاصطناعي.');
+    if (notices.length) li.append(el('ul', { class: 'notices' }, notices.map((n) => el('li', { dir: 'auto', text: n }))));
+    const tools = el('div', { class: 'msg-tools' });
+    if (tts.supported) tools.append(el('button', { type: 'button', class: 'listen-btn', 'data-listen': entry.id, 'aria-pressed': 'false' }, svg(SPEAKER), el('span', { text: 'استمع' })));
+    if (tools.childNodes.length) li.append(tools);
+    if (r.suggestions?.length) li.append(el('div', { class: 'suggestions', role: 'list' }, r.suggestions.map((s) => chip(s))));
+    return li;
+  }
+
+  function chip(text) {
+    return el('button', { type: 'button', class: 'chip', role: 'listitem', dir: 'auto', 'data-q': text, text });
+  }
+
+  function renderContext() {
+    const items = contextSummary(state.context);
+    els.contextPills.replaceChildren(...items.map((i) => el('span', { class: 'pill', 'data-key': i.key, text: i.label })));
+    els.contextBar.hidden = items.length === 0;
+  }
+
+  function setChatMode(on) {
+    document.body.classList.toggle('has-chat', on);
+    els.newChat.hidden = !on;
+  }
+
+  function pruneOldSuggestions() {
+    const all = els.messages.querySelectorAll('.msg.bot .suggestions');
+    all.forEach((node, i) => { if (i < all.length - 1) node.remove(); });
+  }
+
+  function setBusy(busy) {
+    state.sending = busy;
+    els.input.readOnly = busy;
+    updateSendState();
+    document.querySelectorAll('.chip').forEach((c) => { c.disabled = busy; });
+    els.composer.setAttribute('aria-busy', busy ? 'true' : 'false');
+    els.mic.disabled = busy;
+  }
+
+  function updateSendState() {
+    els.send.disabled = state.sending || rec.phase !== 'idle' || !els.input.value.trim();
+  }
+
+  function loadingNode(viaPreview) {
+    const ai = (state.health?.ai?.configured && !STANDALONE) || viaPreview;
+    const label = el('span', { class: 'loading-label', text: ai ? 'BahaGuide يسأل Claude ويراجع البيانات الموثّقة…' : 'BahaGuide يدوّر لك…' });
+    const node = el('li', { class: 'msg bot loading', 'aria-label': 'جاري التحضير' },
+      el('div', { class: 'bot-head' }, el('span', { class: 'bot-avatar' }, svg(LEAF)), label,
+        viaPreview ? el('button', { type: 'button', class: 'stop-btn', onclick: () => preview.ctrl?.abort(), text: 'إيقاف' }) : null),
+      viaPreview ? el('p', { class: 'loading-hint', text: 'قد يطلب Claude إذنك أول مرة. الرد مع البحث يأخذ عادة بين 20 و60 ثانية.' }) : null,
+      el('span', { class: 'typing' }, el('i'), el('i'), el('i')),
+      el('div', { class: 'skeletons' }, el('div', { class: 'skeleton' }), el('div', { class: 'skeleton' })),
+    );
+    node.setProgress = (t) => { label.textContent = t; };
+    return node;
+  }
+
+  function errorNode(err, { onRetry, onLocal }) {
+    const wait = err.retryAfter ? ` (بعد ${err.retryAfter} ثانية تقريبًا)` : '';
+    return el('li', { class: 'msg bot error', 'data-error': err.code || (err.offline ? 'offline' : 'request') },
+      el('div', { class: 'error-box', role: 'alert' },
+        el('span', { text: err.message + wait }),
+        el('span', { class: 'error-actions' },
+          err.retryable !== false ? el('button', { type: 'button', class: 'retry', onclick: onRetry, text: 'إعادة المحاولة' }) : null,
+          err.localAvailable ? el('button', { type: 'button', class: 'use-local', onclick: onLocal, text: 'اعرض إجابة الدليل المحلي' }) : null,
+        ),
+      ),
+    );
+  }
+
+  // ───────── the single send path ─────────
+  async function send(text, { retryOf, mode, viaVoice } = {}) {
+    const message = String(text || '').trim();
+    if (!message || state.sending || rec.phase !== 'idle') return; // lock: no double sends, no duplicate answers
+    setBusy(true);
+    setChatMode(true);
+    hideVoiceMsg();
+
+    let userEntry = retryOf;
+    if (!userEntry) {
+      userEntry = { id: `m${++state.seq}`, role: 'user', text: message, viaVoice: !!viaVoice };
+      state.history.push(userEntry);
+      els.messages.append(renderUser(userEntry));
+      els.input.value = '';
+      autosize();
+      save();
+    }
+    const viaPreview = STANDALONE && !!preview.sample && mode !== 'local' && mode !== 'local-client';
+    const loader = loadingNode(viaPreview);
+    els.messages.append(loader);
+    scrollToEnd(loader);
+
+    try {
+      const response = await ask(message, state.context, mode, (t) => loader.setProgress(t));
+      if ((mode === 'local' || mode === 'local-client') && !response.localReason) response.localReason = 'chosen';
+      loader.remove();
+      state.context = response.context || state.context; // context lives in exactly one place
+      const botEntry = { id: `m${++state.seq}`, role: 'bot', replyTo: userEntry.id, response };
+      state.history.push(botEntry);
+      const node = renderBot(botEntry);
+      els.messages.append(node);
+      pruneOldSuggestions();
+      renderContext();
+      save();
+      scrollToEnd(node);
+    } catch (err) {
+      loader.remove();
+      const e = err.user ? err : userError('ما قدرت أجيب الرد. تأكد من الاتصال وجرّب مرة ثانية.', { retryable: true, localAvailable: true });
+      const node = errorNode(e, {
+        onRetry: () => { node.remove(); send(message, { retryOf: userEntry }); },
+        onLocal: () => { node.remove(); send(message, { retryOf: userEntry, mode: e.code && !e.previewLocal ? 'local' : 'local-client' }); },
+      });
+      els.messages.append(node);
+      scrollToEnd(node);
+    } finally {
+      setBusy(false);
+      if (!matchMedia('(pointer: coarse)').matches) els.input.focus();
+    }
+  }
+
+  function resetChat() {
+    if (state.sending) return;
+    cancelRecording();
+    tts.stop();
+    state.context = createContext();
+    state.history = [];
+    state.seq = 0;
+    els.messages.replaceChildren();
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+    renderContext();
+    setChatMode(false);
+    hideVoiceMsg();
+    window.scrollTo({ top: 0 });
+    els.input.focus();
+  }
+
+  function autosize() {
+    els.input.style.height = 'auto';
+    els.input.style.height = `${Math.min(els.input.scrollHeight, 160)}px`;
+    updateSendState();
+  }
+
+  // ═════════════════ Voice: recording → transcription → review ═════════════════
+
+  const rec = {
+    phase: 'idle', // idle | requesting | recording | processing
+    stream: null, recorder: null, chunks: [], mime: '', startedAt: 0, timer: null, raf: 0,
+    audioCtx: null, analyser: null, peak: 0, voicedMs: 0, lastTick: 0, cancelled: false, lastBlob: null, lastMime: '',
+  };
+
+  function pickMime() {
+    if (typeof MediaRecorder === 'undefined') return null;
+    const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/aac', 'audio/ogg;codecs=opus'];
+    for (const c of candidates) { try { if (MediaRecorder.isTypeSupported(c)) return c; } catch { /* ignore */ } }
+    return ''; // let the browser choose
+  }
+
+  function voiceSupported() {
+    return !!(navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined');
+  }
+
+  function showVoiceMsg(kind, text, actions = []) {
+    els.voiceMsg.className = `voice-msg ${kind}`;
+    els.voiceMsg.replaceChildren(el('span', { text }), ...(actions.length ? [el('span', { class: 'voice-actions' }, actions)] : []));
+    els.voiceMsg.hidden = false;
+  }
+  function hideVoiceMsg() { els.voiceMsg.hidden = true; els.voiceMsg.replaceChildren(); }
+
+  function setRecPhase(phase, label) {
+    rec.phase = phase;
+    const active = phase !== 'idle';
+    els.recorder.hidden = !active;
+    els.composer.hidden = active;
+    els.recorder.dataset.phase = phase;
+    if (label) els.recState.textContent = label;
+    els.recStop.hidden = phase !== 'recording';
+    els.recCancel.textContent = phase === 'processing' ? 'إلغاء التحويل' : 'إلغاء';
+    els.mic.setAttribute('aria-pressed', phase === 'recording' ? 'true' : 'false');
+    updateSendState();
+  }
+
+  function fmtTime(sec) { const s = Math.floor(sec); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+
+  async function startRecording() {
+    if (state.sending || rec.phase !== 'idle') return;
+    tts.stop();
+    hideVoiceMsg();
+    if (!window.isSecureContext) {
+      showVoiceMsg('error', 'التسجيل الصوتي يحتاج اتصال آمن (HTTPS). افتح التطبيق عبر https أو localhost.');
+      return;
+    }
+    if (!voiceSupported()) {
+      showVoiceMsg('error', 'متصفحك لا يدعم التسجيل الصوتي. حدّث المتصفح أو اكتب سؤالك.');
+      return;
+    }
+    rec.cancelled = false;
+    rec.chunks = [];
+    rec.peak = 0; rec.voicedMs = 0; rec.metered = false;
+    els.recPrivacy.textContent = `تكلم بالعربي أو English. يُرسل التسجيل إلى ${state.health?.stt?.provider || 'خدمة تحويل الكلام'} لتحويله إلى نص فقط، ولا يُحفظ عندنا. الحد الأقصى ${MAX_REC_SECONDS} ثانية.`;
+    setRecPhase('requesting', 'اسمح للتطبيق باستخدام الميكروفون…');
+    els.recTime.textContent = '0:00';
+
+    // Create the AudioContext inside the tap (required by Safari).
+    const AC = window.AudioContext || window.webkitAudioContext;
+    try { rec.audioCtx = AC ? new AC() : null; } catch { rec.audioCtx = null; }
+
+    try {
+      rec.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+    } catch (err) {
+      cleanupRecording();
+      setRecPhase('idle');
+      const name = err?.name || '';
+      const msg = name === 'NotAllowedError' || name === 'SecurityError'
+        ? 'تم رفض إذن الميكروفون. فعّله من إعدادات المتصفح (أيقونة القفل بجانب العنوان) ثم جرّب، أو اكتب سؤالك.'
+        : name === 'NotFoundError' || name === 'OverconstrainedError'
+          ? 'ما لقيت ميكروفون في جهازك. وصّل ميكروفون أو اكتب سؤالك.'
+          : name === 'NotReadableError' || name === 'AbortError'
+            ? 'الميكروفون مستخدم من تطبيق ثاني. أغلقه ثم جرّب مرة ثانية.'
+            : 'تعذر تشغيل الميكروفون. جرّب مرة ثانية أو اكتب سؤالك.';
+      showVoiceMsg('error', msg, [el('button', { type: 'button', class: 'retry-rec', onclick: startRecording, text: 'حاول مرة ثانية' })]);
+      return;
+    }
+    if (rec.cancelled) { cleanupRecording(); return; }
+
+    rec.mime = pickMime();
+    try {
+      rec.recorder = new MediaRecorder(rec.stream, rec.mime ? { mimeType: rec.mime, audioBitsPerSecond: 48000 } : undefined);
+    } catch {
+      try { rec.recorder = new MediaRecorder(rec.stream); rec.mime = ''; } catch {
+        cleanupRecording(); setRecPhase('idle');
+        showVoiceMsg('error', 'متصفحك لا يدعم تسجيل الصوت بصيغة مناسبة. جرّب متصفحًا آخر أو اكتب سؤالك.');
+        return;
+      }
+    }
+    rec.recorder.ondataavailable = (e) => { if (e.data && e.data.size) rec.chunks.push(e.data); };
+    rec.recorder.onstop = onRecorderStop;
+    rec.recorder.onerror = () => { rec.cancelled = true; try { rec.recorder.stop(); } catch { /* */ } cleanupRecording(); setRecPhase('idle'); showVoiceMsg('error', 'توقف التسجيل بسبب خطأ في الميكروفون. جرّب مرة ثانية.'); };
+
+    // Level meter driven by the real microphone signal.
+    if (rec.audioCtx) {
+      try {
+        if (rec.audioCtx.state === 'suspended') await rec.audioCtx.resume();
+        const src = rec.audioCtx.createMediaStreamSource(rec.stream);
+        rec.analyser = rec.audioCtx.createAnalyser();
+        rec.analyser.fftSize = 1024;
+        src.connect(rec.analyser);
+      } catch { rec.analyser = null; }
+    }
+    rec.metered = !!rec.analyser;
+
+    rec.recorder.start(250);
+    rec.startedAt = performance.now();
+    rec.lastTick = rec.startedAt;
+    setRecPhase('recording', 'جاري التسجيل…');
+    tickMeter();
+    rec.timer = setInterval(() => {
+      const sec = (performance.now() - rec.startedAt) / 1000;
+      els.recTime.textContent = `${fmtTime(sec)} / ${fmtTime(MAX_REC_SECONDS)}`;
+      if (sec >= MAX_REC_SECONDS) stopRecording();
+    }, 200);
+  }
+
+  function tickMeter() {
+    if (rec.phase !== 'recording') return;
+    const now = performance.now();
+    const dt = now - rec.lastTick; rec.lastTick = now;
+    let rms = 0;
+    if (rec.analyser) {
+      const buf = new Uint8Array(rec.analyser.fftSize);
+      rec.analyser.getByteTimeDomainData(buf);
+      let sum = 0;
+      for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
+      rms = Math.sqrt(sum / buf.length);
+      rec.peak = Math.max(rec.peak, rms);
+      if (rms > 0.012) rec.voicedMs += dt;
+    }
+    const bars = els.recMeter.children;
+    for (let i = 0; i < bars.length; i++) {
+      const shape = [0.5, 0.8, 1, 0.9, 1, 0.75, 0.55][i];
+      const h = Math.min(1, rms * 9 * shape);
+      bars[i].style.transform = `scaleY(${Math.max(0.12, h).toFixed(3)})`;
+    }
+    els.recorder.classList.toggle('hearing', rms > 0.012);
+    rec.raf = requestAnimationFrame(tickMeter);
+  }
+
+  function stopRecording() {
+    if (rec.phase !== 'recording') return;
+    clearInterval(rec.timer); cancelAnimationFrame(rec.raf);
+    rec.duration = (performance.now() - rec.startedAt) / 1000;
+    setRecPhase('processing', 'جاري تجهيز التسجيل…');
+    try { rec.recorder.requestData?.(); } catch { /* */ }
+    try { rec.recorder.stop(); } catch { onRecorderStop(); }
+  }
+
+  function cancelRecording() {
+    if (rec.phase === 'idle') return;
+    rec.cancelled = true;
+    rec.uploadCtrl?.abort();
+    clearInterval(rec.timer); cancelAnimationFrame(rec.raf);
+    try { if (rec.recorder && rec.recorder.state !== 'inactive') rec.recorder.stop(); } catch { /* */ }
+    cleanupRecording();
+    setRecPhase('idle');
+    els.input.focus();
+  }
+
+  function cleanupRecording() {
+    try { rec.stream?.getTracks().forEach((t) => t.stop()); } catch { /* */ }
+    try { rec.audioCtx?.close(); } catch { /* */ }
+    rec.stream = null; rec.audioCtx = null; rec.analyser = null;
+    els.recorder.classList.remove('hearing');
+  }
+
+  function onRecorderStop() {
+    const chunks = rec.chunks; rec.chunks = [];
+    const type = rec.recorder?.mimeType || rec.mime || chunks[0]?.type || 'audio/webm';
+    cleanupRecording();
+    if (rec.cancelled) return;
+    const blob = new Blob(chunks, { type: type.split(';')[0] });
+    if (rec.duration < MIN_REC_SECONDS) {
+      setRecPhase('idle');
+      showVoiceMsg('error', 'التسجيل قصير جدًا. اضغط الميكروفون، تكلم، ثم اضغط «إنهاء».', [el('button', { type: 'button', class: 'retry-rec', onclick: startRecording, text: 'سجّل مرة ثانية' })]);
+      return;
+    }
+    if (rec.metered && rec.peak < 0.01 && rec.voicedMs < 250) {
+      setRecPhase('idle');
+      showVoiceMsg('error', 'ما وصلني صوت في التسجيل. تأكد أن الميكروفون شغّال وقرّب الجهاز، ثم جرّب.', [el('button', { type: 'button', class: 'retry-rec', onclick: startRecording, text: 'سجّل مرة ثانية' })]);
+      return;
+    }
+    if (blob.size < 1200) {
+      setRecPhase('idle');
+      showVoiceMsg('error', 'التسجيل قصير جدًا. اضغط الميكروفون، تكلم، ثم اضغط «إنهاء».', [el('button', { type: 'button', class: 'retry-rec', onclick: startRecording, text: 'سجّل مرة ثانية' })]);
+      return;
+    }
+    rec.lastBlob = blob;
+    uploadRecording(blob);
+  }
+
+  async function uploadRecording(blob) {
+    setRecPhase('processing', 'جاري تحويل الصوت إلى نص…');
+    els.recTime.textContent = '';
+    const ctrl = new AbortController();
+    rec.uploadCtrl = ctrl;
+    const timer = setTimeout(() => ctrl.abort(), STT_TIMEOUT_MS);
+    let res; let data = null;
+    try {
+      res = await fetch('/api/transcribe?ui=ar', { method: 'POST', headers: { 'Content-Type': blob.type || 'audio/webm' }, body: blob, signal: ctrl.signal });
+      try { data = await res.json(); } catch { /* */ }
+    } catch (err) {
+      clearTimeout(timer);
+      if (rec.cancelled) return;
+      setRecPhase('idle');
+      const msg = err.name === 'AbortError' ? 'تحويل الصوت تأخر أكثر من اللازم.' : navigator.onLine ? 'تعذر الوصول للخادم لتحويل الصوت.' : 'لا يوجد اتصال بالإنترنت.';
+      return voiceFailed(`${msg} تسجيلك محفوظ مؤقتًا، تقدر تعيد المحاولة.`, true);
+    } finally {
+      clearTimeout(timer);
+      rec.uploadCtrl = null;
+    }
+    if (rec.cancelled) return;
+    setRecPhase('idle');
+    if (!res.ok || typeof data?.text !== 'string') {
+      const retryable = !['stt_too_large', 'stt_too_short', 'stt_unsupported', 'stt_not_configured', 'stt_auth'].includes(data?.error);
+      return voiceFailed(data?.message || 'تعذر تحويل الصوت إلى نص.', retryable && data?.error !== 'stt_empty', data?.error);
+    }
+    rec.lastBlob = null; // done — drop the audio
+    const current = els.input.value.trim();
+    els.input.value = current ? `${current} ${data.text}` : data.text;
+    autosize();
+    els.input.focus();
+    try { els.input.setSelectionRange(els.input.value.length, els.input.value.length); } catch { /* */ }
+    state.pendingVoice = true;
+    const langName = data.detected === 'en' ? 'English' : data.detected === 'ar' ? 'العربية' : null;
+    const mixed = (data.languages || []).length > 1;
+    showVoiceMsg('ok', `${mixed ? 'تم التعرف على العربية والإنجليزية' : langName ? `تم التعرف على: ${langName}` : 'تم تحويل الصوت'} — راجع النص وعدّله إذا لزم، ثم اضغط إرسال.`, [
+      el('button', { type: 'button', class: 'retry-rec', onclick: () => { els.input.value = current; autosize(); startRecording(); }, text: 'سجّل من جديد' }),
+    ]);
+  }
+
+  function voiceFailed(message, canRetryUpload, code) {
+    const actions = [];
+    if (canRetryUpload && rec.lastBlob) actions.push(el('button', { type: 'button', class: 'retry-upload', onclick: () => { hideVoiceMsg(); uploadRecording(rec.lastBlob); }, text: 'إعادة المحاولة' }));
+    if (code !== 'stt_not_configured' && code !== 'stt_auth') actions.push(el('button', { type: 'button', class: 'retry-rec', onclick: () => { rec.lastBlob = null; startRecording(); }, text: 'سجّل من جديد' }));
+    showVoiceMsg('error', `${message} تقدر تكتب سؤالك بدلًا من ذلك.`, actions);
+  }
+
+  // ═════════════════ Read answers aloud (speechSynthesis) ═════════════════
+
+  const tts = {
+    supported: typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined',
+    playingId: null,
+    stop() {
+      if (!this.supported) return;
+      try { speechSynthesis.cancel(); } catch { /* */ }
+      this.markAll();
+      this.playingId = null;
+    },
+    markAll(activeId) {
+      document.querySelectorAll('.listen-btn').forEach((b) => {
+        const on = b.dataset.listen === activeId;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.querySelector('span').textContent = on ? 'إيقاف' : 'استمع';
+      });
+    },
+    async voices() {
+      let v = speechSynthesis.getVoices();
+      if (v.length || this.voicesChecked) return v;
+      this.voicesChecked = true; // only wait for the voice list once
+      await new Promise((r) => { const t = setTimeout(r, 1200); speechSynthesis.addEventListener('voiceschanged', () => { clearTimeout(t); r(); }, { once: true }); });
+      return speechSynthesis.getVoices();
+    },
+    async toggle(entry, btn) {
+      if (this.playingId === entry.id) { this.stop(); return; }
+      this.stop();
+      const r = entry.response;
+      const lang = r.lang === 'en' ? 'en' : 'ar';
+      const parts = [r.text, r.question?.text, ...(r.places || []).slice(0, 3).map((p) => (lang === 'en' && p.nameEn ? p.nameEn : p.name))].filter(Boolean);
+      const text = parts.join('. ').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s+/g, ' ').trim();
+      const all = await this.voices();
+      const pref = lang === 'en' ? ['en-us', 'en-gb', 'en'] : ['ar-sa', 'ar'];
+      const voice = pref.map((p) => all.find((v) => v.lang?.toLowerCase().replace('_', '-').startsWith(p))).find(Boolean);
+      if (!voice && all.length) {
+        flashNote(btn, lang === 'en' ? 'لا يوجد صوت إنجليزي للقراءة في جهازك.' : 'جهازك ما فيه صوت عربي للقراءة. ثبّت صوتًا عربيًا من إعدادات النظام أو جرّب متصفحًا آخر.');
+        return;
+      }
+      const chunks = text.match(/[^.!?؟،\n]{1,180}[.!?؟،\n]?/g) || [text];
+      this.playingId = entry.id;
+      this.markAll(entry.id);
+      chunks.forEach((c, i) => {
+        const u = new SpeechSynthesisUtterance(c.trim());
+        u.lang = voice?.lang || (lang === 'en' ? 'en-US' : 'ar-SA');
+        if (voice) { try { u.voice = voice; } catch { /* some browsers reject foreign voice objects; lang still applies */ } }
+        u.rate = lang === 'en' ? 1 : 0.95;
+        if (i === chunks.length - 1) u.onend = () => { if (this.playingId === entry.id) { this.playingId = null; this.markAll(); } };
+        u.onerror = (e) => { if (e.error !== 'canceled' && e.error !== 'interrupted') { this.stop(); flashNote(btn, 'تعذر تشغيل الصوت. المحادثة النصية تعمل كالمعتاد.'); } };
+        speechSynthesis.speak(u);
+      });
+    },
+  };
+
+  function flashNote(anchor, text) {
+    const holder = anchor.closest('.msg-tools');
+    holder?.querySelector('.tts-note')?.remove();
+    holder?.append(el('span', { class: 'tts-note', role: 'status', text }));
+  }
+
+  // ═════════════════ status: AI mode + online/offline ═════════════════
+
+  async function loadHealth() {
+    if (STANDALONE) {
+      showPreviewPill();
+      preview.sample = await initPreviewAI();
+      preview.checked = true;
+      showPreviewPill();
+      return;
+    }
+    try {
+      const res = await fetch('/api/health', { cache: 'no-store' });
+      state.health = await res.json();
+    } catch { state.health = null; }
+    const h = state.health;
+    if (!h) { showModePill('local', 'غير متصل بالخادم', 'تعذر الوصول للخادم.'); return; }
+    if (h.ai?.configured && h.ai.verified) showModePill('ai', 'Claude متصل', `الأسئلة تُرسل إلى نموذج ${h.ai.model}`);
+    else if (h.ai?.configured) showModePill('warn', 'Claude غير متاح', `النموذج مُعد لكن الاتصال فشل (${h.ai.error || 'غير معروف'}). ستظهر رسالة خطأ عند الإرسال.`);
+    else showModePill('local', 'الدليل المحلي', 'نموذج الذكاء الاصطناعي غير مفعّل على الخادم، فالإجابات من الدليل المحلي.');
+    els.mic.hidden = !(h.stt?.configured && voiceSupported());
+  }
+
+  function showPreviewPill() {
+    if (preview.sample) showModePill('ai', 'Claude عبر حسابك', 'الأسئلة تُرسل إلى Claude باستخدام حسابك في Claude (يُطلب إذنك أول مرة)، والأماكن من البيانات الموثّقة فقط.');
+    else showModePill('local', 'الدليل المحلي', preview.checked ? 'Claude غير متاح في هذا العرض، فالإجابات من الدليل المحلي والبيانات الموثّقة.' : 'جاري التحقق من إمكانية استخدام Claude…');
+    if (els.previewNote) els.previewNote.hidden = false;
+  }
+
+  function showModePill(kind, text, title) {
+    els.modePill.className = `mode-pill ${kind}`;
+    els.modePill.textContent = text;
+    els.modePill.title = title;
+    els.modePill.hidden = false;
+  }
+
+  function updateOnline() { els.offlineBar.hidden = navigator.onLine; }
+
+  // ───────── events (bound exactly once) ─────────
+  els.composer.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const viaVoice = !!state.pendingVoice; state.pendingVoice = false;
+    send(els.input.value, { viaVoice });
+  });
+  els.input.addEventListener('input', autosize);
+  els.input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); els.composer.requestSubmit(); }
+  });
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest('.chip[data-q]');
+    if (c && !c.disabled) { send(c.dataset.q); return; }
+    const l = e.target.closest('.listen-btn');
+    if (l) {
+      const entry = state.history.find((h) => h.id === l.dataset.listen);
+      if (entry) tts.toggle(entry, l);
+    }
+  });
+  els.mic.addEventListener('click', () => (rec.phase === 'recording' ? stopRecording() : startRecording()));
+  els.recStop.addEventListener('click', stopRecording);
+  els.recCancel.addEventListener('click', cancelRecording);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rec.phase !== 'idle') cancelRecording(); });
+  els.newChat.addEventListener('click', resetChat);
+  els.brand.addEventListener('click', (e) => { e.preventDefault(); resetChat(); });
+  window.addEventListener('online', updateOnline);
+  window.addEventListener('offline', updateOnline);
+  window.addEventListener('pagehide', () => { cancelRecording(); tts.stop(); });
+
+  // ───────── boot ─────────
+  load();
+  if (state.history.length) {
+    setChatMode(true);
+    for (const entry of state.history) {
+      if (entry.role === 'user') els.messages.append(renderUser(entry));
+      else if (entry.response) els.messages.append(renderBot(entry));
+    }
+    pruneOldSuggestions();
+  }
+  renderContext();
+  autosize();
+  updateOnline();
+  loadHealth();
+  window.__bahaguide = { state, send, resetChat, rec, tts };
+}
+
+</script>
+</body>
+</html>
